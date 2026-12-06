@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="직군·성향·취미로 나눈 40대 남성 페르소나 90명에게 필요한 물건 270개를 골라 둔 쇼핑 가이드.">
+<title>40대 남성 페르소나 쇼핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday buying guide
+   IDEA a metro map: three lines (직군 red, 성향 blue, 취미 green), each persona a station
+   PICTURE the station strip of 30 personas for the chosen line, the chosen one opening its 3 products with photos
+   COLOUR white ground, black ink, red/blue/green line colours
+   TYPE Figtree 800 + Figtree
+   LAYOUT title + line tabs + search on top; persona grid left, sticky product panel right; phone: tabs, grid, panel under */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa3ae);--rule:light-dark(#e3e6ea,#262c35);--chip:light-dark(#f2f4f6,#1a1f27);--c:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:64ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:6px solid var(--c);padding-top:16px;margin-bottom:18px}
+.tab{font:inherit;font-weight:800;font-size:17px;border:0;background:var(--chip);color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;min-height:44px}
+.tab[aria-pressed=true]{background:var(--c);color:#fff}
+.tab small{font-weight:400;opacity:.8;margin-left:6px}
+#q{font:inherit;font-size:16px;flex:1 1 220px;max-width:340px;min-height:44px;border:1px solid var(--rule);border-radius:99px;padding:0 16px;background:var(--bg);color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ps{font:inherit;text-align:left;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:52px}
+.ps i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;font-size:11px;font-weight:800}
+.ps span{font-weight:600;font-size:14px;line-height:1.25}
+.ps:hover{border-color:var(--c)}
+.ps[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.ps[aria-pressed=true] i{border-color:#fff;background:#fff;color:var(--c)}
+.panel{position:sticky;top:12px}
+.ph h2{font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1;margin:0}
+.ph p{color:var(--mute);margin:6px 0 16px}
+.ph .sum{font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-top:6px solid var(--c);border-radius:10px;overflow:hidden;text-decoration:none;background:var(--bg)}
+.card:hover{border-color:var(--c)}
+.im{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}
+.im img{max-height:100%;object-fit:contain}
+.im em{font-style:normal;color:#8a929c;font-size:13px}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.need{font-weight:800;font-size:15px}
+.nm{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.pr{font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.empty{color:var(--mute);padding:20px 0}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row}.im{width:120px;flex:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>40대 남성, 누구냐에 따라 필요한 물건이 다르다</h1>
+  <p class="lede">직군·성향·취미별 페르소나 30개씩, 모두 90명. 각자에게 필요한 물건 3가지를 쿠팡·11번가에서 찾아 사진·가격·리뷰와 함께 붙였습니다. 줄을 고르고 사람을 누르세요.</p>
+  <div class="bar">
+    <div id="tabs" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <input id="q" type="search" placeholder="찾기: 골프, 개발자, 허리…" aria-label="페르소나나 물건 찾기">
+  </div>
+  <div class="main">
+    <div><div class="grid" id="grid"></div><div class="empty" id="none" hidden>맞는 페르소나가 없습니다.</div></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="note">가격·리뷰 수는 2026-12-05~06 쿠팡·11번가 검색 결과(광고 제외 첫 상품)이며 할인에 따라 바뀝니다. 쿠팡 자동화 차단 이후 조사분은 11번가 상품이고, 카드에 출처를 적었습니다. 카드를 누르면 해당 쇼핑몰 상품 페이지가 열립니다.</p>
+</div></section>
+
+<script>
+{
+const COL={'직군':'#e6261f','성향':'#0a5cff','취미':'#00a05a'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n?n.toLocaleString('ko-KR')+'원':'';
+let D=null,ax='직군',sel=0,q='';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),panel=document.getElementById('panel'),none=document.getElementById('none');
+function match(p){if(!q)return true;const s=(p.n+' '+p.d+' '+p.items.map(i=>i.need+' '+(i.name||'')+' '+i.q).join(' ')).toLowerCase();return s.includes(q)}
+function render(){
+  document.documentElement.style.setProperty('--c',COL[ax]);
+  tabs.innerHTML=Object.keys(D).map(k=>`<button class="tab" data-ax="${k}" aria-pressed="${k===ax}">${k}<small>${D[k].length}</small></button>`).join('');
+  const list=D[ax].map((p,i)=>[p,i]).filter(([p])=>match(p));
+  if(list.length&&!list.some(([,i])=>i===sel))sel=list[0][1];
+  none.hidden=list.length>0;
+  grid.innerHTML=list.map(([p,i])=>`<button class="ps" data-i="${i}" aria-pressed="${i===sel}"><i>${i+1}</i><span>${esc(p.n)}</span></button>`).join('');
+  const p=D[ax][sel];
+  if(!list.length){panel.innerHTML='';return}
+  const sum=p.items.reduce((s,x)=>s+(x.price||0),0);
+  panel.innerHTML=`<div class="ph"><h2>${esc(p.n)}</h2><p>${esc(p.d)} · 3개 합계 <span class="sum">${won(sum)}</span></p></div><div class="cards">${p.items.map(x=>x.url?`<a class="card" href="${esc(x.url)}"><div class="im">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:'<em>사진 없음</em>'}</div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">${x.src?esc(x.src)+' · ':''}리뷰 ${(x.rev||0).toLocaleString('ko-KR')}${x.rocket?' · 내일 도착':''}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">${x.src?esc(x.src):'쿠팡'}에서 보기</span></div></div></a>`:`<a class="card" href="https://www.coupang.com/np/search?q=${encodeURIComponent(x.q)}"><div class="im"><em>직접 검색</em></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">"${esc(x.q)}"</div><div class="meta">자동 조사 전 — 쿠팡 검색 결과로 연결</div><div class="row"><span class="pr"></span><span class="go">쿠팡에서 찾기</span></div></div></a>`).join('')}</div>`;
+  try{history.replaceState(null,'','#'+(Object.keys(D).indexOf(ax)+1)+'-'+(sel+1))}catch(e){}
+}
+tabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;ax=b.dataset.ax;sel=0;render()};
+grid.onclick=e=>{const b=e.target.closest('.ps');if(!b)return;sel=+b.dataset.i;render();if(innerWidth<980)panel.scrollIntoView({behavior:'smooth',block:'start'})};
+document.getElementById('q').oninput=e=>{q=e.target.value.trim().toLowerCase();if(q){for(const k of Object.keys(D)){if(D[k].some(match)&&!D[ax].some(match)){ax=k;sel=0;break}}}render()};
+function fromHash(){const m=location.hash.match(/^#([123])-(\d+)$/);if(m&&D){ax=Object.keys(D)[m[1]-1];sel=Math.min(+m[2]-1,D[ax].length-1)}}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;fromHash();render()}).catch(()=>{panel.textContent='데이터를 불러오지 못했습니다.'});
+addEventListener('hashchange',()=>{fromHash();render()});
+}
+</script>
+<footer style="padding:24px max(5vw,16px) 40px;font-size:13px;color:#5b6470;max-width:1240px;margin:0 auto">
+<p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p>운영: 바리온랩스 · 문의 tax@baryon.ai</p>
+</footer>
+</body></html>
