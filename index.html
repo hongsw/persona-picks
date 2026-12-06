@@ -25,10 +25,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="mbti-data.json" as="fetch" crossorigin>
+<link rel="preload" href="mbti-data.json?v=f279145a45" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Jua&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Jua&display=optional" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Persona Picks","url":"https://picks.baryon.ai/","inLanguage":"ko","description":"물건 고르기 12번으로 쇼핑 성향 16유형을 알려 주는 테스트와 20~70대 남녀별 추천 물건, 40대 남성 페르소나 90명 쇼핑 가이드","publisher":{"@type":"Organization","name":"바리온랩스","email":"tax@baryon.ai"}}</script>
 <style>
 :root{color-scheme:light dark;
@@ -94,6 +95,7 @@ h1{font-family:Jua,Figtree,"Apple SD Gothic Neo",system-ui,sans-serif;font-weigh
 .tgrid li:hover{transform:translateY(-4px) rotate(-2deg)}
 .tgrid svg{width:56px;height:56px;display:block;margin:0 auto 4px}
 .tgrid b{display:block;font-size:12px;letter-spacing:.06em}
+.tgrid .tn{display:block;min-height:2.5em}
 /* game: quiz */
 #quiz{max-width:720px;margin:0 auto;padding-top:10px}
 .qtop{display:flex;align-items:center;gap:10px}
@@ -104,7 +106,14 @@ h1{font-family:Jua,Figtree,"Apple SD Gothic Neo",system-ui,sans-serif;font-weigh
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}
 .ch{border:3px solid transparent;background:var(--card);border-radius:26px;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 0 var(--rule),0 16px 26px -18px rgba(120,60,100,.5);transition:transform .25s var(--squish),border-color .15s,opacity .2s,box-shadow .2s;touch-action:manipulation}
 .ch:hover{border-color:var(--c);transform:translateY(-3px) rotate(-.6deg)}
-.ch+.ch:hover{transform:translateY(-3px) rotate(.6deg)}
+.ch+.ch:hover,.chw+.chw .ch:hover{transform:translateY(-3px) rotate(.6deg)}
+.chw{display:flex;flex-direction:column;gap:2px}.chw .ch{flex:1}
+picture{display:contents}
+/* 작은 "바로 구매" 링크 — 카드 선택 버튼 밖에 있어 눌러도 선택으로 처리되지 않음 */
+.buy{align-self:center;display:inline-flex;align-items:center;gap:2px;min-height:32px;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:800;color:var(--mute);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.buy:hover,.buy:focus-visible{color:var(--c-deep);background:var(--c-soft)}
+.buy.later{visibility:hidden}
+.shop{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;padding:1px 8px;border-radius:99px;color:#fff;background:var(--sc,#76687c);letter-spacing:0}
 .ch:active{transform:translateY(3px) scale(.96);box-shadow:0 2px 0 var(--rule)}
 .ch .im{aspect-ratio:1/1;background:#fff;position:relative;display:block;margin:8px 8px 0;border-radius:20px}
 .ch .im img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
@@ -114,11 +123,11 @@ h1{font-family:Jua,Figtree,"Apple SD Gothic Neo",system-ui,sans-serif;font-weigh
 .ch .p{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;color:var(--c-deep)}
 .ch .ab{z-index:1;position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;background:var(--c-soft);color:var(--c-deep);display:grid;place-items:center;font-family:Jua,Figtree,sans-serif;font-size:17px}
 .ch[data-s=b] .ab{background:var(--sky);color:#2b5fae}
-.vs{position:absolute;left:50%;top:calc((100% - 92px)/2);transform:translate(-50%,-50%) rotate(-8deg);width:54px;height:54px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font-family:Jua,Figtree,sans-serif;font-size:20px;z-index:2;box-shadow:0 0 0 6px var(--bg),0 4px 0 6px var(--c-soft);pointer-events:none;animation:vs 1.8s ease-in-out infinite}
+.vs{position:absolute;left:50%;top:calc((100% - 126px)/2);transform:translate(-50%,-50%) rotate(-8deg);width:54px;height:54px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font-family:Jua,Figtree,sans-serif;font-size:20px;z-index:2;box-shadow:0 0 0 6px var(--bg),0 4px 0 6px var(--c-soft);pointer-events:none;animation:vs 1.8s ease-in-out infinite}
 @keyframes vs{50%{transform:translate(-50%,-50%) rotate(8deg) scale(1.08)}}
 .ch.win{border-color:var(--c);animation:pop .4s var(--squish)}
 .ch.lose{opacity:.35;transform:scale(.94)}
-.pair.in .ch{animation:rise .42s var(--squish) both}.pair.in .ch+.ch{animation-delay:.06s}
+.pair.in .ch{animation:rise .42s var(--squish) both}.pair.in .ch+.ch,.pair.in .chw+.chw .ch{animation-delay:.06s}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08,.94)}70%{transform:scale(.97,1.05) rotate(-1.5deg)}100%{transform:scale(1.02)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 /* game: result — 유형색 파스텔 카드 */
@@ -153,6 +162,7 @@ h1{font-family:Jua,Figtree,"Apple SD Gothic Neo",system-ui,sans-serif;font-weigh
 .mates b{display:block;font-size:14px}
 .mates small{color:var(--mute)}
 .mine{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;position:relative;z-index:1}
+.mine a{display:block;border-radius:14px;transition:transform .2s var(--squish)}.mine a:hover{transform:translateY(-2px)}
 .mine img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:14px;padding:4px;box-shadow:0 3px 0 color-mix(in srgb,var(--tc) 25%,transparent)}
 .rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
 .rbtns .btn.pri{background:var(--tc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 70%,#000)}
@@ -213,6 +223,24 @@ h1{font-family:Jua,Figtree,"Apple SD Gothic Neo",system-ui,sans-serif;font-weigh
 .go{font-size:13px;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:99px;padding:6px 12px;white-space:nowrap}
 .card:hover .go{background:var(--c);color:#fff}
 .ad{font-size:11px;color:var(--mute)}
+/* 결과: 나와 비슷한 사람들이 좋아할 물건(무한 스크롤) */
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+.fc{display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 18%,var(--rule)),0 16px 26px -20px rgba(120,60,100,.5);animation:rise .4s var(--squish) both}
+.fc .fi{display:block;aspect-ratio:1/1;background:#fff;margin:8px 8px 0;border-radius:18px;position:relative}
+.fc .fi img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.fc .fi .shop{position:absolute;top:8px;left:8px;z-index:1}
+.fc .bd{gap:4px}
+.fc .nm{text-decoration:none;font-weight:600;-webkit-line-clamp:2}
+.fc .nm:hover{text-decoration:underline}
+.why{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--c-deep);background:var(--c-soft);border-radius:12px;padding:5px 9px}
+.fc .row{padding-top:8px}
+.fc .go{text-decoration:none}.fc .go:hover{background:var(--c);color:var(--on-c)}
+.alt{display:flex;flex-wrap:wrap;gap:2px;margin:2px -8px 0}
+.fdiv{grid-column:1/-1;margin:14px 0 0;font-family:Jua,Figtree,sans-serif;font-weight:400;font-size:19px;display:flex;align-items:center;gap:10px}
+.fdiv::after{content:"";flex:1;height:3px;border-radius:3px;background:var(--rule)}
+.fend{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 0;min-height:60px}
+.fend p{margin:0;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc{border-radius:20px}.fc .fi{margin:6px 6px 0;border-radius:14px}.fc .bd{padding:8px 10px 12px}.fc .pr{font-size:16px}.fc .go{padding:5px 9px;font-size:12px}.why{font-size:12px}.fdiv{font-size:17px}}
 /* about */
 .about{margin-top:44px;padding:24px clamp(16px,3vw,28px) 14px;border-radius:30px;background:color-mix(in srgb,var(--card) 82%,transparent);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;box-shadow:0 5px 0 var(--rule)}
 .about h2{font-family:Jua,Figtree,sans-serif;font-weight:400;font-size:20px;margin:0 0 6px}
@@ -309,7 +337,7 @@ footer p{margin:4px 0}
   </footer>
 </div></div>
 
-<script src="core.js"></script>
+<script src="core.js?v=c76ad48c86"></script>
 <noscript><p class="band">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
 
 <script>
@@ -322,11 +350,35 @@ const $=id=>document.getElementById(id);
 const ICON='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15h24l-2 22H11z"/><path d="M15 15v-3a6 6 0 0 1 12 0v3"/><circle cx="33" cy="33" r="7" fill="var(--chip)"/><path d="M38 38l5 5"/></svg>';
 let D=null, ALL=[], view='game';
 
+/* ---------- 상품 사진: pimg/<id>.jpg → pimg/w1/<id>-s|-l.webp(≤240·≤480px) + <id>.jpg(JPEG 폴백) ----------
+   tools/build_assets.py 가 만든다. 변환본이 없으면(새 상품) 아래 error 처리기가 원본 JPEG로 바꿔 끼운다. */
+const IMGV='w1';
+const SZ={q:'(max-width:560px) 40vw, 300px',card:'(max-width:560px) 100px, 260px',feed:'(max-width:560px) 44vw, 210px',th:'48px',big:'(max-width:760px) 150px, 380px',mid:'120px'};
+function oimg(s){const m=/^pimg\/([\w-]+)\.jpg$/.exec(s||'');return m&&!/^st/.test(m[1])?`pimg/${IMGV}/${m[1]}`:''}
+function pic(s,alt,sizes,o){o=o||{};const b=oimg(s),at=`alt="${esc(alt||'')}" width="${o.w||300}" height="${o.h||300}" decoding="async"${o.eager?'':' loading="lazy"'}${o.hi?' fetchpriority="high"':''}${o.title?` title="${esc(o.title)}"`:''}`;
+  if(!b)return `<img src="${esc(s)}" ${at}>`;
+  return `<picture><source type="image/webp" srcset="${b}-s.webp 240w, ${b}-l.webp 480w" sizes="${sizes}"><img src="${b}.jpg" data-o="${esc(s)}" ${at}></picture>`}
+/* 미리 불러오기 + 디코드(화면에 넣을 때와 같은 srcset·sizes라 같은 파일을 받는다) */
+function warm(s,sizes){if(!s)return;const b=oimg(s),im=new Image();if(b){im.sizes=sizes;im.srcset=`${b}-s.webp 240w, ${b}-l.webp 480w`;im.src=b+'.jpg'}else im.src=s;if(im.decode)im.decode().catch(()=>{})}
+addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||!t.dataset.o||t.dataset.f)return;t.dataset.f=1;
+  const pc=t.parentNode;if(pc&&pc.tagName==='PICTURE')pc.querySelectorAll('source').forEach(x=>x.remove());t.src=t.dataset.o},true);
+
+/* ---------- 쇼핑몰: go(대표 구매 링크) + 선택 필드 links({"11번가":"https://…"}) · src(쇼핑몰 이름) ----------
+   수수료가 있는 쿠팡 파트너스 링크에만 rel="sponsored"를 붙인다. */
+const SHOP_C={'쿠팡':'#d8361f','11번가':'#e0123c','G마켓':'#1f8a3c','옥션':'#c8102e','네이버':'#0a9e4a','SSG':'#c4123b'};
+const isSp=u=>/^https:\/\/link\.coupang\.com\//.test(u||'');
+const relOf=u=>isSp(u)?'sponsored noopener':'noopener';
+function shopName(u){try{const h=new URL(u).hostname;return /coupang\./.test(h)?'쿠팡':/11st\./.test(h)?'11번가':/gmarket\./.test(h)?'G마켓':/auction\./.test(h)?'옥션':/naver\./.test(h)?'네이버':/ssg\./.test(h)?'SSG':h.replace(/^www\./,'')}catch(e){return ''}}
+function shops(x){const out=[],seen=new Set(),add=(n,u)=>{if(!/^https:\/\//.test(u||'')||seen.has(u))return;seen.add(u);out.push({n:shopName(u)||n,u,sp:isSp(u)})};
+  add(x.src,x.go);if(x.links&&typeof x.links==='object')for(const k in x.links)add(k,x.links[k]);return out}
+function buyA(u,cls,txt){return u?`<a class="${cls||'buy'}" href="${esc(u)}" target="_blank" rel="${relOf(u)}">${txt||'바로 구매 ↗'}</a>`:''}
+function badge(n){return n?`<span class="shop" style="--sc:${SHOP_C[n]||'#76687c'}">${esc(n)}</span>`:''}
+
 /* ---------- product card (shared) ---------- */
 function card(x){
   const go=esc(x.go);
-  if(is11(x)) return `<a class="card" href="${go}" target="_blank" rel="sponsored noopener"><div class="im ico">${ICON}<span>추천 검색어</span></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">쿠팡에서 <q>${esc(x.q)}</q> 찾아보기</div><div class="meta">가격·리뷰는 쿠팡 검색 결과에서 확인</div><div class="row"><span class="ad">쿠팡 파트너스</span><span class="go">쿠팡에서 찾아보기</span></div></div></a>`;
-  return `<a class="card" href="${go}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" decoding="async" width="300" height="300"></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">리뷰 ${(x.rev||0).toLocaleString('ko-KR')}${x.rocket?' · 로켓배송':''}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">${esc(x.gol||'쿠팡에서 보기')}</span></div></div></a>`;
+  if(is11(x)) return `<a class="card" href="${go}" target="_blank" rel="${relOf(x.go)}"><div class="im ico">${ICON}<span>추천 검색어</span></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">쿠팡에서 <q>${esc(x.q)}</q> 찾아보기</div><div class="meta">가격·리뷰는 쿠팡 검색 결과에서 확인</div><div class="row"><span class="ad">쿠팡 파트너스</span><span class="go">쿠팡에서 찾아보기</span></div></div></a>`;
+  return `<a class="card" href="${go}" target="_blank" rel="${relOf(x.go)}"><div class="im">${pic(x.img,x.name,SZ.card)}</div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">${badge(shopName(x.go))} 리뷰 ${(x.rev||0).toLocaleString('ko-KR')}${x.rocket?' · 로켓배송':''}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">바로 구매 ↗</span></div></div></a>`;
 }
 function sumLine(p){
   const cp=p.items.filter(x=>!is11(x)), s=cp.reduce((a,x)=>a+(x.price||0),0);
@@ -356,12 +408,15 @@ function art(c){
     :`<path d="M76 64q0-8 6-8t6 8" fill="none" stroke="${ink}" stroke-width="2.2"/><rect x="71" y="63" width="22" height="22" rx="4" fill="${k}"/><path d="M78 72q4 4 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="73" cy="69" rx="5.5" ry="7" fill="${bd}"/>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="${bg}"/><ellipse cx="50" cy="92" rx="26" ry="4" fill="${k}" fill-opacity=".2"/><ellipse cx="38" cy="87" rx="9" ry="5.5" fill="${dk}"/><ellipse cx="62" cy="87" rx="9" ry="5.5" fill="${dk}"/>${top}<ellipse cx="50" cy="59" rx="31" ry="28" fill="${bd}"/><ellipse cx="37" cy="45" rx="8" ry="4.5" fill="#fff" fill-opacity=".55" transform="rotate(-20 37 45)"/><circle cx="40" cy="56" r="3.8" fill="${ink}"/><circle cx="60" cy="56" r="3.8" fill="${ink}"/><circle cx="41.3" cy="54.7" r="1.3" fill="#fff"/><circle cx="61.3" cy="54.7" r="1.3" fill="#fff"/>${face}<ellipse cx="30" cy="64" rx="5" ry="3" fill="#ff9fb8"/><ellipse cx="70" cy="64" rx="5" ry="3" fill="#ff9fb8"/><path d="M46.5 63q3.5 3.5 7 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>${hold}${badge}</svg>`;
 }
-function typeGrid(){$('tgrid').innerHTML=Object.entries(MB.types).map(([k,t])=>`<li>${art(k)}<b>${k}</b>${esc(t.name)}</li>`).join('')}
+/* 16유형 칸은 데이터 없이 먼저 그려 두고(레이아웃 이동 방지) 이름만 나중에 채운다 */
+function typeGrid(){$('tgrid').innerHTML=Object.keys(TC).map(k=>`<li>${art(k)}<b>${k}</b><span class="tn">${MB&&MB.types[k]?esc(MB.types[k].name):''}</span></li>`).join('')}
+typeGrid();
 function startQuiz(){ans='';qi=0;showView('quiz');showQ(true)}
 function showView(v){$('intro').hidden=v!=='intro';$('quiz').hidden=v!=='quiz';$('res').hidden=v!=='res'}
 function itemOf(x){return MB.items[x.q]||{q:x.q,need:x.need,title:x.q,img:'',price:0}}
 function choice(side,x){const it=itemOf(x);
-  return `<button type="button" class="ch" data-s="${side}"><span class="im"><span class="ab" aria-hidden="true">${side.toUpperCase()}</span>${it.img?`<img src="${esc(it.img)}" alt="" width="300" height="300" decoding="async">`:''}</span><span class="t"><b>${esc(x.need)}</b><small>${esc(it.title)}</small><span class="p">${won(it.price)}</span></span></button>`}
+  return `<div class="chw"><button type="button" class="ch" data-s="${side}"><span class="im"><span class="ab" aria-hidden="true">${side.toUpperCase()}</span>${it.img?pic(it.img,'',SZ.q,{eager:1,hi:1}):''}</span><span class="t"><b>${esc(x.need)}</b><small>${esc(it.title)}</small><span class="p">${won(it.price)}</span></span></button>${buyA(it.go)}</div>`}
+function warmQ(i){const q=MB.questions[i];if(q)for(const x of [q.a,q.b])warm(itemOf(x).img,SZ.q)}
 function showQ(focus){
   const q=MB.questions[qi];
   $('qn').textContent=`${qi+1}/12`;$('progf').style.width=(qi/12*100)+'%';$('prog').setAttribute('aria-valuenow',qi);
@@ -369,7 +424,7 @@ function showQ(focus){
   const p=$('pair');p.classList.remove('in');p.innerHTML=choice('a',q.a)+'<span class="vs" aria-hidden="true">VS</span>'+choice('b',q.b);
   void p.offsetWidth;p.classList.add('in');
   $('back').textContent=qi?'← 이전':'← 처음';
-  const n=MB.questions[qi+1];if(n)for(const x of [n.a,n.b]){const it=itemOf(x);if(it.img){const im=new Image();im.src=it.img}}
+  warmQ(qi+1);
   if(focus)$('qq').focus({preventScroll:true});
   window.scrollTo({top:0});
 }
@@ -382,13 +437,67 @@ $('back').onclick=()=>{if(qi===0){showView('intro');return}qi--;ans=ans.slice(0,
 $('start').onclick=startQuiz;
 function lv(n){return `<span class="lv" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`}
 function recCards(code,age,g){const list=(MB.cells[`${code}-${age}${g}`]||[]).map(q=>MB.items[q]).filter(Boolean);
-  return list.map(x=>`<a class="card" href="${esc(x.go)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy" decoding="async" width="300" height="300"></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.title)}</div><div class="meta">${x.rating?'★ '+x.rating+' · ':''}리뷰 ${(x.rev||0).toLocaleString('ko-KR')}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">쿠팡에서 보기</span></div></div></a>`).join('')}
+  return list.map(x=>`<a class="card" href="${esc(x.go)}" target="_blank" rel="${relOf(x.go)}"><div class="im">${pic(x.img,x.title,SZ.card)}</div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.title)}</div><div class="meta">${badge(shopName(x.go))} ${x.rating?'★ '+x.rating+' · ':''}리뷰 ${(x.rev||0).toLocaleString('ko-KR')}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">바로 구매 ↗</span></div></div></a>`).join('')}
 function drawRec(){const {r,age,g}=rState,t=MB.types[r.code];
   $('recH').textContent=`${r.code} ${t.name} × ${age}대 ${PPCore.GN[g]}에게 추천`;
   $('ages').innerHTML='<span>다른 나이대로 보기</span>'+MB.ages.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${a===age}">${a}대${a===r.age.best?'<i>추정</i>':''}</button>`).join('');
   $('gens').innerHTML='<span>성별</span>'+['F','M'].map(x=>`<button type="button" class="chip" data-g="${x}" aria-pressed="${x===g}">${PPCore.GN[x]}${x===r.gender.g?'<i>추정</i>':''}</button>`).join('');
   $('recs').innerHTML=recCards(r.code,age,g);
+  drawFeed();
 }
+/* ---------- 나와 비슷한 사람들이 좋아할 물건: mbti-data.json + data.json 전체 풀(구매 링크 기준 중복 제거) ----------
+   정렬(결정적): 태그 일치도(나이대·성별 ×2 + 유형) → 평점 → 리뷰 수 → 검색어. 20개씩, 지금 나이대가 끝나면 가까운 나이대 순으로 이어감. */
+let FP=null,fd=null,fio=null;
+const TY=/^[UE][HO][VP][BM]$/;
+function feedPool(){return FP?Promise.resolve(FP):needD().then(D=>{if(FP)return FP;const seen=new Set(),out=[];
+  const add=o=>{if(!o.img||!o.go||!(o.price>0)||/^pimg\/st/.test(o.img)||seen.has(o.go))return;seen.add(o.go);out.push(o)};
+  for(const x of Object.values(MB.items))add({k:x.q,name:x.title,need:x.need,price:x.price,rating:+x.rating||0,rev:+x.rev||0,img:x.img,go:x.go,src:x.src,links:x.links,tags:x.tags||[]});
+  for(const a of AX)for(const p of D[a])for(const x of p.items)if(!is11(x))add({k:x.q,name:x.name,need:x.need,price:x.price,rating:+x.rating||0,rev:+x.rev||0,img:x.img,go:x.go,src:x.src,links:x.links,tags:x.tags||['40M'],who:p.n});
+  return FP=out})}
+function fit(x,code,age,g){let ty=0,tt='',ag=0;
+  for(const t of x.tags){if(TY.test(t)){let n=0;for(let i=0;i<4;i++)if(t[i]===code[i])n++;if(n>ty){ty=n;tt=t}continue}
+    const m=/^(\d0)([FM]?)$/.exec(t);if(!m)continue;const a=+m[1],gg=m[2];
+    const v=a===age?(gg===g?3:gg?1:2):Math.abs(a-age)===10&&(!gg||gg===g)?.5:0;if(v>ag)ag=v}
+  return {ty,tt,ag,s:ag*2+(ty===4?3:ty===3?1.5:ty===2?.5:0)}}
+function whyLine(x,f,code,age,g){const p=[];
+  if(f.ty===4)p.push(`${code} ${MB.types[code].name} 유형이 고른 물건`);
+  else if(f.ty>=2){const sh=[0,1,2,3].filter(i=>f.tt[i]===code[i]).map(i=>{const A=MB.axes[i];return code[i]===A.a?A.an:A.bn});p.push(`${sh.join('·')} 취향이 같아요`)}
+  if(x.who)p.push(`40대 남성 ${x.who}에게 필요한 ${x.need}`);
+  else if(f.ag>=2)p.push(f.ag===3?`${age}대 ${PPCore.GN[g]} 추천`:`${age}대 누구나 좋아해요`);
+  else if(f.ag===1)p.push(`${age}대 추천`);
+  if(!p.length)p.push(`${x.need} — 평점·리뷰가 좋은 물건`);
+  return p.join(' · ')}
+function fcard(x,w){const sh=shops(x),m=sh[0];if(!m)return '';
+  const meta=(x.rating?`★ ${x.rating} · `:'')+`리뷰 ${x.rev.toLocaleString('ko-KR')}`;
+  return `<article class="fc"><a class="fi" href="${esc(m.u)}" target="_blank" rel="${relOf(m.u)}" tabindex="-1" aria-hidden="true">${badge(m.n)}${pic(x.img,'',SZ.feed)}</a><div class="bd"><div class="need">${esc(x.need)}</div><a class="nm" href="${esc(m.u)}" target="_blank" rel="${relOf(m.u)}">${esc(x.name)}</a><div class="meta">${meta}</div><p class="why">${esc(w)}</p><div class="row"><span class="pr">${won(x.price)}</span>${buyA(m.u,'go')}</div>${sh.length>1?`<div class="alt">${sh.slice(1).map(s=>buyA(s.u,'buy',esc(s.n)+'에서 보기 ↗')).join('')}</div>`:''}</div></article>`}
+function feedPass(){const ps=fd.passes[fd.pi];
+  fd.q=fd.P.filter(x=>!fd.shown.has(x.go)).map(x=>({x,f:fit(x,fd.code,ps.a,fd.g)})).filter(o=>ps.rest||o.f.ag>=2)
+    .sort((p,q)=>q.f.s-p.f.s||q.x.rating-p.x.rating||q.x.rev-p.x.rev||(p.x.k<q.x.k?-1:p.x.k>q.x.k?1:0))}
+function feedMore(){if(!fd)return;const ps0=fd.pi;let html='',n=0;
+  while(n<20){if(!fd.q.length){if(fd.pi+1>=fd.passes.length)break;fd.pi++;feedPass();if(fd.q.length)html+=`<h4 class="fdiv">${esc(fd.passes[fd.pi].label)}</h4>`;continue}
+    const o=fd.q.shift(),ps=fd.passes[fd.pi];fd.shown.add(o.x.go);html+=fcard(o.x,whyLine(o.x,o.f,fd.code,ps.rest?fd.age:ps.a,fd.g));n++}
+  if(html)$('feed').insertAdjacentHTML('beforeend',html);
+  fd.count+=n;
+  let nx=fd.pi;while(!fd.q.length&&nx+1<fd.passes.length&&!fd.peek(nx+1))nx++;
+  const done=!fd.q.length&&nx+1>=fd.passes.length;
+  $('fmore').hidden=done;$('fmore').textContent=fd.q.length?'추천 더 보기':`다른 나이대 추천 더 보기 · ${fd.passes[nx+1]?fd.passes[nx+1].short:''}`;
+  $('fnote').textContent=done?`추천 ${fd.count}개를 모두 봤어요. 나이대·성별을 바꿔 보세요.`:`지금까지 ${fd.count}개`;
+  if(fio&&!done){fio.unobserve($('fend'));fio.observe($('fend'))}}
+function drawFeed(){const {r,age,g}=rState,code=r.code,tok={};fd=null;
+  $('feed').innerHTML='';$('fmore').hidden=true;$('fnote').textContent='추천을 불러오는 중…';
+  $('feedP').textContent=`${code} 유형 · ${age}대 ${PPCore.GN[g]}과 태그가 많이 겹치는 물건부터, 같으면 평점·리뷰 순이에요. 내리면 계속 나오고, 끝나면 다른 나이대로 이어져요.`;
+  drawFeed.tok=tok;
+  feedPool().then(P=>{if(drawFeed.tok!==tok)return;
+    const first=new Set((MB.cells[`${code}-${age}${g}`]||[]).map(q=>MB.items[q]&&MB.items[q].go));
+    const ages=MB.ages.slice().sort((a,b)=>Math.abs(a-age)-Math.abs(b-age)||a-b);
+    const passes=ages.map(a=>({a,short:`${a}대 ${PPCore.GN[g]}`,label:a===age?'':`다른 나이대 추천 더 보기 · ${a}대 ${PPCore.GN[g]}`}));
+    passes.push({a:age,rest:1,short:'그 밖의 물건',label:'그 밖의 물건 더 보기 · 다른 성별·전체'});
+    fd={P,code,age,g,passes,pi:0,q:[],shown:first,count:0,
+      peek:i=>{const ps=passes[i];return P.some(x=>!fd.shown.has(x.go)&&(ps.rest||fit(x,code,ps.a,g).ag>=2))}};
+    feedPass();feedMore();
+    if(!fio&&'IntersectionObserver' in window)fio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))feedMore()},{rootMargin:'0px 0px 700px 0px'});
+    if(fio){fio.unobserve($('fend'));fio.observe($('fend'))}
+  }).catch(()=>{if(drawFeed.tok===tok)$('fnote').textContent='추천 목록을 불러오지 못했어요. 새로고침해 주세요.'})}
 function showResult(a,ageQ,gQ){
   const r=PPCore.compute(MB,a);if(!r){toGame();return}
   ans=a;const t=MB.types[r.code],cp=PPCore.compat(r.code);
@@ -409,11 +518,13 @@ function showResult(a,ageQ,gQ){
       <div>${gtxt} ${r.gender.g?lv(r.gender.conf):''}<small>고른 물건 태그 기준 · ${r.gender.g?LV[r.gender.conf]:'여성 태그 '+r.gender.F+' · 남성 태그 '+r.gender.M}</small></div>
     </div>
     <div class="mates">${mate(cp.good,'잘 맞는 유형','<small>노는 곳·관심사는 같고 실용·감성이 달라 서로 채워 줘요</small>')}${mate(cp.bad,'정반대 유형','<small>네 가지가 다 달라 장바구니가 늘 엇갈려요</small>')}</div>
-    <div class="mine" aria-label="내가 고른 물건">${r.picks.map(x=>{const it=itemOf(x);return it.img?`<img src="${esc(it.img)}" alt="${esc(x.need)}" title="${esc(x.need)}" width="40" height="40" loading="lazy">`:''}).join('')}</div>
+    <div class="mine" aria-label="내가 고른 물건">${r.picks.map(x=>{const it=itemOf(x);return it.img?`<a href="${esc(it.go)}" target="_blank" rel="${relOf(it.go)}" title="${esc(x.need)} 바로 구매">${pic(it.img,x.need+' 바로 구매',SZ.th,{w:40,h:40})}</a>`:''}).join('')}</div>
     <div class="rbtns"><button class="btn pri" type="button" id="copy">결과 링크 복사</button><button class="btn sec" type="button" id="again">다시 하기</button></div>
     <p class="status" id="st" aria-live="polite"></p></div>
     <section class="pg" aria-labelledby="recH"><h3 id="recH"></h3><p>${esc(t.name)} 유형이 그 나이대·성별에서 좋아할 만한 물건 3가지예요. 나이대·성별을 바꿔 볼 수 있어요.</p>
-    <div class="chips" id="ages" role="group" aria-label="나이대"></div><div class="chips" id="gens" role="group" aria-label="성별"></div><div class="cards" id="recs"></div></section>`;
+    <div class="chips" id="ages" role="group" aria-label="나이대"></div><div class="chips" id="gens" role="group" aria-label="성별"></div><div class="cards" id="recs"></div></section>
+    <section class="pg" aria-labelledby="feedH"><h3 id="feedH">나와 비슷한 사람들이 좋아할 물건</h3><p id="feedP"></p>
+    <div class="feed" id="feed" aria-live="off"></div><div class="fend" id="fend"><button class="btn sec" type="button" id="fmore">추천 더 보기</button><p id="fnote"></p></div></section>`;
   drawRec();
   $('ages').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;rState.age=+b.dataset.a;drawRec();keepHash()};
   $('gens').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;rState.g=b.dataset.g;drawRec();keepHash()};
@@ -421,6 +532,7 @@ function showResult(a,ageQ,gQ){
     try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,text:`나의 쇼핑 MBTI는 ${r.code} ${t.name}! 너는?`,url:u});ok=true}else{await navigator.clipboard.writeText(u);ok=true}}catch(e){}
     $('st').textContent=ok?'링크를 복사했어요. 친구에게 보내 보세요.':'복사가 안 되면 주소창의 링크를 그대로 공유하세요.'};
   $('again').onclick=()=>{toGame();startQuiz()};
+  $('fmore').onclick=()=>feedMore();
   showView('res');window.scrollTo({top:0});
 }
 function keepHash(){const {r,age,g}=rState;const def=age===r.age.best&&g===(r.gender.g||'F');try{history.replaceState(null,'','#r='+ans+(def?'':`&a=${age}&g=${g}`))}catch(e){}}
@@ -454,7 +566,7 @@ const T0=document.title;
 function setView(v){view=v;$('game').hidden=v!=='game';$('browse').hidden=v!=='browse';$('games').hidden=v!=='games';if(v!=='games')document.title=T0;
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'))}
 let dLoading=null;
-function needD(){return D?Promise.resolve(D):(dLoading=dLoading||fetch('data.json').then(r=>r.json()).then(d=>{D=d;return d}))}
+function needD(){return D?Promise.resolve(D):(dLoading=dLoading||fetch('data.json?v=91fee076cb').then(r=>r.json()).then(d=>{D=d;return d}))}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   let m;
@@ -469,13 +581,13 @@ document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button');if
   if(b.dataset.view==='browse'){location.hash=(AX.indexOf(ax)+1)+'-'+(sel+1)}else if(b.dataset.view==='games'){location.hash='g'}else{toGame()}};
 /* 미니게임(games.js)은 #g 주소일 때만 불러온다 */
 let gLoading=null;
-function needGames(){return gLoading=gLoading||new Promise((ok,no)=>{const s=document.createElement('script');s.src='games.js';s.onload=()=>window.PPGames?ok(window.PPGames):no();s.onerror=e=>{gLoading=null;no(e)};document.head.appendChild(s)})}
+function needGames(){return gLoading=gLoading||new Promise((ok,no)=>{const s=document.createElement('script');s.src='games.js?v=be16ea274d';s.onload=()=>window.PPGames?ok(window.PPGames):no();s.onerror=e=>{gLoading=null;no(e)};document.head.appendChild(s)})}
 function toGame(){try{history.pushState(null,'',location.pathname)}catch(e){location.hash=''}ans='';route()}
 addEventListener('hashchange',route);
-const mbP=fetch('mbti-data.json').then(r=>r.json());
-window.PP={esc,won,art,TC,needD,needMB:()=>mbP,toGame:()=>{toGame();window.scrollTo({top:0})}};
+const mbP=fetch('mbti-data.json?v=f279145a45').then(r=>r.json());
+window.PP={esc,won,art,TC,needD,pic,warm,SZ,buyA,relOf,badge,shopName,needMB:()=>mbP,toGame:()=>{toGame();window.scrollTo({top:0})}};
 route();
-mbP.then(d=>{MB=d;typeGrid();$('start').disabled=false;$('start').textContent='테스트 시작하기';if(view==='game')route()}).catch(()=>{$('start').textContent='불러오지 못했어요. 새로고침해 주세요.'});
+mbP.then(d=>{MB=d;typeGrid();warmQ(0);$('start').disabled=false;$('start').textContent='테스트 시작하기';if(view==='game')route()}).catch(()=>{$('start').textContent='불러오지 못했어요. 새로고침해 주세요.'});
 }
 </script>
 <script>
@@ -486,7 +598,7 @@ mbP.then(d=>{MB=d;typeGrid();$('start').disabled=false;$('start').textContent='�
   function go(){
     if(rm.matches||!webgl())return;
     var cv=document.createElement('canvas');document.getElementById('bgfx').appendChild(cv);
-    import('./bg3d.js').then(function(m){if(m.start(cv))document.documentElement.classList.add('has3d');else cv.remove()}).catch(function(){cv.remove()});
+    import('./bg3d.js?v=5a23e0cf4a').then(function(m){if(m.start(cv))document.documentElement.classList.add('has3d');else cv.remove()}).catch(function(){cv.remove()});
   }
   var idle=window.requestIdleCallback||function(f){return setTimeout(f,400)};
   function later(){idle(go,{timeout:3000})}
