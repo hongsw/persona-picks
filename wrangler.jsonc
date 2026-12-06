@@ -1,0 +1,6 @@
+{
+  "name": "persona-picks",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "picks.baryon.ai", "custom_domain": true }]
+}
