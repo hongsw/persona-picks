@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>갖고 싶은 물건으로 보는 40대 남성 취향 테스트 | Persona Picks</title>
-<meta name="description" content="물건 3~5개만 고르면 직군·성향·취미를 맞혀 드려요. 40대 남성 페르소나 90명, 추천 물건 270개를 담은 쇼핑 가이드. 쿠팡 파트너스 활동의 일환으로 수수료를 받습니다.">
+<title>쇼핑 MBTI 테스트 — 물건 12번 고르면 16유형 | Persona Picks</title>
+<meta name="description" content="둘 중 하나만 고르기 12번이면 끝. 실용·감성, 집·밖, 가성비·프리미엄, 몸·머리 4가지로 쇼핑 성향 16유형과 취향 나이대를 알려 드리고, 20~70대 남녀별 추천 물건을 보여 드려요. 쿠팡 파트너스 활동의 일환으로 수수료를 받습니다.">
 <link rel="canonical" href="https://picks.baryon.ai/">
 <meta name="theme-color" content="#e6261f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Persona Picks">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://picks.baryon.ai/">
-<meta property="og:title" content="물건 고르면 당신의 성향을 맞혀요 — 40대 남성 취향 테스트">
-<meta property="og:description" content="갖고 싶은 물건 3~5개를 고르면 직군·성향·취미와 '마음 나이'를 재미로 맞혀 드려요. 페르소나 90명 · 추천 물건 270개.">
+<meta property="og:title" content="나의 쇼핑 MBTI는? — 물건 12번 고르면 16유형">
+<meta property="og:description" content="A냐 B냐, 물건 12번만 고르세요. 쇼핑 성향 16유형과 취향 나이대, 나에게 맞는 추천 물건까지. 20~70대 남녀 모두.">
 <meta property="og:image" content="https://picks.baryon.ai/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Persona Picks — 물건 고르면 성향을 맞혀요">
+<meta property="og:image:alt" content="Persona Picks 쇼핑 MBTI — 16가지 유형 아이콘">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="물건 고르면 당신의 성향을 맞혀요 — 40대 남성 취향 테스트">
-<meta name="twitter:description" content="갖고 싶은 물건 3~5개로 직군·성향·취미를 재미로 맞혀 드려요.">
+<meta name="twitter:title" content="나의 쇼핑 MBTI는? — 물건 12번 고르면 16유형">
+<meta name="twitter:description" content="A냐 B냐 물건 12번 고르면 쇼핑 성향 16유형과 추천 물건을 알려 드려요.">
 <meta name="twitter:image" content="https://picks.baryon.ai/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="preload" href="mbti-data.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Persona Picks","url":"https://picks.baryon.ai/","inLanguage":"ko","description":"갖고 싶은 물건으로 40대 남성의 직군·성향·취미를 맞히는 취향 테스트와 페르소나별 추천 물건 가이드","publisher":{"@type":"Organization","name":"바리온랩스","email":"tax@baryon.ai"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Persona Picks","url":"https://picks.baryon.ai/","inLanguage":"ko","description":"물건 고르기 12번으로 쇼핑 성향 16유형을 알려 주는 테스트와 20~70대 남녀별 추천 물건, 40대 남성 페르소나 90명 쇼핑 가이드","publisher":{"@type":"Organization","name":"바리온랩스","email":"tax@baryon.ai"}}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa3ae);--rule:light-dark(#e3e6ea,#2a313b);--chip:light-dark(#f2f4f6,#1a1f27);--c:#e6261f;--job:#e6261f;--type:#0a5cff;--hob:#00a05a;--focus:#0a5cff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -52,49 +52,91 @@ button{font:inherit;color:inherit}
 .disc{font-size:12px;color:var(--mute);margin:8px 0 0;line-height:1.45}
 h1{font-weight:800;font-size:clamp(24px,4.2vw,44px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px}
 .lede{color:var(--mute);margin:0 0 14px;max-width:62ch;font-size:clamp(14px,1.6vw,16px)}
-/* game */
-.deal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.pick{position:relative;border:2px solid var(--rule);background:var(--bg);border-radius:12px;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,transform .15s}
-.pick:hover{border-color:var(--ink)}
-.pick[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
-.pick .im{aspect-ratio:1/1;background:#fff;position:relative;display:block}
-.pick .im img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
-.pick .t{padding:7px 9px 9px;display:flex;flex-direction:column;gap:1px}
-.pick b{font-size:14px;line-height:1.25}
-.pick small{font-size:12px;color:var(--mute);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-.pick .ck{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:none;place-items:center;font-weight:800;font-size:14px}
-.pick[aria-pressed=true] .ck{display:grid}
-.pick.sk{cursor:default;pointer-events:none}
-.pick.sk .im{background:var(--chip)}
-.full .pick:not([aria-pressed=true]){opacity:.45}
-.act{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--rule);margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px))}
-.act .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.cnt{font-weight:700;margin-right:auto;font-size:15px}
-.cnt span{color:var(--c);font-variant-numeric:tabular-nums}
 .btn{border:0;border-radius:99px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.pri{background:var(--c);color:#fff}
-.btn.pri:disabled{background:var(--chip);color:var(--mute);cursor:not-allowed}
+.btn.pri:disabled{background:var(--chip);color:var(--mute);cursor:wait}
 .btn.sec{background:var(--chip);color:var(--ink)}
-/* result */
-.res{margin-top:6px}
-.rcard{border-radius:16px;padding:clamp(18px,3vw,30px);background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
-.rcard .k{font-size:13px;font-weight:700;opacity:.75;margin:0}
-.rcard h2{font-size:clamp(24px,3.6vw,38px);line-height:1.2;letter-spacing:-.02em;margin:6px 0 14px;font-weight:800}
-.rcard h2 em{font-style:normal;border-bottom:4px solid;padding-bottom:1px}
-.rcard h2 .j{border-color:var(--job)}.rcard h2 .y{border-color:var(--type)}.rcard h2 .h{border-color:var(--hob)}
-.age{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:color-mix(in srgb,var(--bg) 14%,transparent);border-radius:10px;padding:8px 12px;font-size:14px}
-.age b{font-size:22px}.age span:first-child{white-space:nowrap}
-.rcard .why{font-size:14px;opacity:.85;margin:12px 0 0;padding:0;list-style:none;display:grid;gap:2px}
-.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.rbtns .btn.sec{background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg)}
-.status{font-size:13px;min-height:1.4em;margin:6px 0 0}
-.mine{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
-.mine img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+/* game: intro */
+.kick{display:inline-block;margin:14px 0 0;font-size:13px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);padding:4px 10px;border-radius:99px}
+#gh span{display:block;font-size:.62em;color:var(--mute);margin-top:6px;letter-spacing:-.01em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 22px}
+.btn.big{font-size:18px;padding:14px 30px;min-height:56px;box-shadow:0 8px 22px -10px var(--c)}
+.btn.sm{padding:6px 12px;min-height:38px;font-size:13px}
+.hint{font-size:13px;color:var(--mute);margin:0}.hint.c{text-align:center;margin-top:12px}
+.gl{font-weight:800;margin:0 0 8px;font-size:15px}
+.tgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tgrid li{border-radius:12px;background:var(--chip);padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}
+.tgrid svg{width:52px;height:52px;display:block;margin:0 auto 4px;border-radius:12px}
+.tgrid b{display:block;font-size:12px;letter-spacing:.04em}
+/* game: quiz */
+#quiz{max-width:720px;margin:0 auto;padding-top:10px}
+.qtop{display:flex;align-items:center;gap:10px}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .3s ease}
+.qn{font-variant-numeric:tabular-nums;font-size:15px;min-width:3.2em;text-align:right}
+.qq{font-size:clamp(21px,3.4vw,30px);line-height:1.25;letter-spacing:-.02em;margin:18px 0 14px;font-weight:800;outline:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative}
+.ch{border:2px solid var(--rule);background:var(--bg);border-radius:18px;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 18px -12px rgba(0,0,0,.35);transition:transform .15s,border-color .15s,opacity .2s;touch-action:manipulation}
+.ch:hover{border-color:var(--c)}
+.ch:active{transform:scale(.97)}
+.ch .im{aspect-ratio:1/1;background:#fff;position:relative;display:block}
+.ch .im img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.ch .t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.ch b{font-size:17px;line-height:1.25}
+.ch small{font-size:12.5px;color:var(--mute);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.ch .p{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.ch .ab{z-index:1;position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.vs{position:absolute;left:50%;top:calc((100% - 92px)/2);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;z-index:2;box-shadow:0 0 0 5px var(--bg);pointer-events:none}
+.ch.win{border-color:var(--c);animation:pop .34s ease}
+.ch.lose{opacity:.35;transform:scale(.95)}
+.pair.in .ch{animation:rise .32s ease both}.pair.in .ch+.ch{animation-delay:.05s}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.06) rotate(-1.2deg)}100%{transform:scale(1.02)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* game: result */
+.res{max-width:880px;margin:0 auto}
+.rcard{--tc:#111;border-radius:22px;padding:clamp(18px,3.4vw,32px);background:var(--tc);color:#fff;position:relative;overflow:hidden;margin-top:12px;animation:rise .4s ease both}
+.rcard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.rhead{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.rhead svg{width:clamp(88px,18vw,124px);height:auto;flex:none;border-radius:22px;background:rgba(255,255,255,.12)}
+.rk{font-size:13px;font-weight:700;opacity:.8;margin:0}
+.code{font-size:clamp(34px,7vw,56px);font-weight:900;letter-spacing:.08em;line-height:1;margin:4px 0 6px}
+.rcard h2{font-size:clamp(22px,3.6vw,32px);line-height:1.2;margin:0;letter-spacing:-.02em}
+.rdesc{margin:6px 0 0;font-size:15px;opacity:.92}
+.bars{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;position:relative;z-index:1}
+.bars li{display:grid;grid-template-columns:5.6em minmax(0,1fr) 5.6em;align-items:center;gap:8px;font-size:13px}
+.bars .l{text-align:right}.bars .l b,.bars .r b{font-size:15px}
+.bars .on{font-weight:800}.bars .off{opacity:.6}
+.track{height:12px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;background:#fff;border-radius:99px}
+.bars .why{grid-column:1/-1;font-size:12.5px;opacity:.85;margin-top:-6px;text-align:center}
+.guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:18px 0 0;position:relative;z-index:1}
+.guess div{background:rgba(255,255,255,.13);border-radius:12px;padding:10px 12px;font-size:14px}
+.guess b{font-size:18px}
+.lv{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}.lv i{width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.3)}.lv i.f{background:#fff}
+.guess small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+.mates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;position:relative;z-index:1}
+.mates a{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.13);border-radius:12px;padding:8px 10px;text-decoration:none;font-size:13px;line-height:1.3}
+.mates svg{width:40px;height:40px;flex:none;border-radius:10px}
+.mates b{display:block;font-size:14px}
+.mine{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;position:relative;z-index:1}
+.mine img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.rbtns .btn.pri{background:#fff;color:var(--tc)}
+.rbtns .btn.sec{background:rgba(255,255,255,.16);color:#fff}
+.status{font-size:13px;min-height:1.4em;margin:6px 0 0;position:relative;z-index:1}
 .pg{margin-top:26px}
-.pg h3{font-size:clamp(19px,2.2vw,24px);margin:0;letter-spacing:-.01em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pg h3 .tag{font-size:12px;color:#fff;background:var(--c);border-radius:99px;padding:2px 9px;font-weight:700}
-.pg p{color:var(--mute);margin:4px 0 12px;font-size:14px}
-.pg p a{font-weight:700;color:var(--ink)}
+.pg h3{font-size:clamp(19px,2.4vw,24px);margin:0;letter-spacing:-.01em}
+.pg>p{color:var(--mute);margin:4px 0 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.chips span{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
+.chip{border:1px solid var(--rule);background:var(--bg);border-radius:99px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;font-size:11px;font-weight:600;opacity:.7;margin-left:3px}
+@media(max-width:720px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.pair{gap:10px}.ch .t{padding:8px 10px 10px}.ch b{font-size:15px}.qq{margin:14px 0 12px}.mates{grid-template-columns:minmax(0,1fr)}
+  .bars li{grid-template-columns:5.2em minmax(0,1fr) 5.2em;font-size:12px}.bars span{white-space:nowrap}.bars .why{white-space:normal}.rhead{gap:12px}}
+@media(prefers-reduced-motion:reduce){.ch.win,.pair.in .ch,.rcard{animation:none!important}}
+
 /* browse */
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:6px solid var(--c);padding-top:14px;margin-bottom:14px}
 .tab{font-weight:800;font-size:16px;border:0;background:var(--chip);padding:9px 16px;border-radius:99px;cursor:pointer;min-height:44px}
@@ -157,22 +199,33 @@ footer p{margin:4px 0}
 <header class="band top"><div class="wrap">
   <div class="brand">
     <a class="logo" href="/" aria-label="Persona Picks 처음으로"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111418"/><circle cx="10" cy="16" r="4.2" fill="#e6261f"/><circle cx="16" cy="16" r="4.2" fill="#0a5cff"/><circle cx="22" cy="16" r="4.2" fill="#00a05a"/></svg>Persona Picks</a>
-    <nav class="nav" aria-label="화면 전환"><button type="button" data-view="game">취향 테스트</button><button type="button" data-view="browse">전체 목록 보기</button></nav>
+    <nav class="nav" aria-label="화면 전환"><button type="button" data-view="game">쇼핑 MBTI</button><button type="button" data-view="browse">전체 목록 보기</button></nav>
   </div>
   <p class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div></header>
 
 <main>
 <section class="band" id="game" aria-labelledby="gh"><div class="wrap">
-  <div id="gameIntro">
-    <h1 id="gh">갖고 싶은 물건을 고르면, 당신이 누군지 맞혀 볼게요</h1>
-    <p class="lede">아래에서 끌리는 물건을 <b>3~5개</b> 고르세요. 40대 남성 페르소나 90명의 추천 물건으로 직군·성향·취미를 맞혀 드립니다.</p>
-    <div class="deal" id="deal" aria-label="고를 수 있는 물건"></div>
-    <div class="act"><div class="in">
-      <p class="cnt" id="cnt" aria-live="polite"><span>0</span>/5개 골랐어요</p>
-      <button class="btn sec" type="button" id="shuffle">다시 섞기</button>
-      <button class="btn pri" type="button" id="see" disabled>결과 보기</button>
-    </div></div>
+  <div id="intro">
+    <p class="kick">쇼핑 성향 테스트 · 16유형</p>
+    <h1 id="gh">둘 중 하나만 장바구니에 넣을 수 있다면?<br><span>12번 고르면 나의 쇼핑 MBTI가 나와요</span></h1>
+    <p class="lede">더 끌리는 물건을 하나씩 고르세요. 실용·감성, 집콕·바깥, 가성비·프리미엄, 몸·머리 4가지 축으로 16유형을 알려 드리고, 고른 물건으로 취향 나이대도 맞혀 봐요. 20~70대 남녀 누구나.</p>
+    <div class="cta">
+      <button class="btn pri big" type="button" id="start" disabled>불러오는 중…</button>
+      <span class="hint">1분 · 12문항 · 고른 물건은 저장·전송하지 않아요</span>
+    </div>
+    <p class="gl">16가지 유형 중 나는?</p>
+    <ul class="tgrid" id="tgrid" aria-label="16가지 쇼핑 유형"></ul>
+  </div>
+  <div id="quiz" hidden>
+    <div class="qtop">
+      <button class="btn sec sm" type="button" id="back">← 이전</button>
+      <div class="prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="prog"><span id="progf"></span></div>
+      <b class="qn" id="qn" aria-live="polite">1/12</b>
+    </div>
+    <h2 class="qq" id="qq" tabindex="-1"></h2>
+    <div class="pair" id="pair"></div>
+    <p class="hint c">더 끌리는 쪽을 누르면 바로 다음 질문으로 넘어가요</p>
   </div>
   <div class="res" id="res" hidden></div>
 </div></section>
@@ -195,7 +248,7 @@ footer p{margin:4px 0}
   <section class="about" id="about" aria-label="사이트 소개">
     <div>
       <h2>이 사이트는</h2>
-      <p>40대 남성을 직군·성향·취미로 나눈 페르소나 90명에게 실제로 쓸모 있을 물건 270개를 골라 둔 쇼핑 가이드입니다. 취향 테스트는 재미로 보는 놀이이며, 고른 물건은 어디에도 저장하거나 전송하지 않습니다.</p>
+      <p>물건 고르기 12번으로 쇼핑 성향 16유형을 알려 주는 테스트와, 20~70대 남녀별로 골라 둔 추천 물건, 그리고 40대 남성 페르소나 90명의 물건 270개를 담은 쇼핑 가이드입니다. 테스트는 재미로 보는 놀이이며, 유형·나이대·성별은 미리 정해 둔 물건 태그로만 판정합니다. 고른 물건은 어디에도 저장하거나 전송하지 않습니다.</p>
       <p>사진·가격·리뷰가 있는 카드는 쿠팡에서 조사한 상품입니다. 아이콘 카드는 쿠팡에서 직접 찾아볼 <b>추천 검색어</b>로, 누르면 쿠팡 검색 결과가 열립니다.</p>
     </div>
     <div>
@@ -214,6 +267,7 @@ footer p{margin:4px 0}
   </footer>
 </div></div>
 
+<script src="core.js"></script>
 <noscript><p class="band">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
 
 <script>
@@ -239,92 +293,95 @@ function sumLine(p){
   return `사진 있는 ${cp.length}개 합계 <span class="sum">${won(s)}</span> · 나머지 ${3-cp.length}개는 쿠팡 검색`;
 }
 
-/* ---------- matching (deterministic) ---------- */
-const STOP=new Set(['남성','세트','용품','전용','휴대','대용','무선','충전','접이','이식']);
-function grams(s){const g=new Set();for(const w of String(s).split(/[\s·,()/]+/)){const t=w.replace(/[^가-힣a-zA-Z0-9]/g,'');if(t.length===1)continue;for(let i=0;i<t.length-1;i++){const b=t.slice(i,i+2).toLowerCase();if(!STOP.has(b))g.add(b)}}return g}
-let PG=[]; // persona grams
-function prep(){
-  PG=AX.map(a=>D[a].map(p=>grams(p.n+' '+p.d+' '+p.items.map(i=>i.need+' '+i.q).join(' '))));
-  ALL=[];AX.forEach((a,ai)=>D[a].forEach((p,pi)=>p.items.forEach((x,ii)=>ALL.push({id:`${ai}-${pi}-${ii}`,ai,pi,ii,x}))));
+/* ---------- 쇼핑 MBTI ---------- */
+let MB=null, ans='', qi=0, rState=null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TC={UHVB:'#15803d',UHVM:'#1d4ed8',UHPB:'#0f766e',UHPM:'#4338ca',UOVB:'#b45309',UOVM:'#92400e',UOPB:'#9a3412',UOPM:'#334155',EHVB:'#be185d',EHVM:'#7e22ce',EHPB:'#9d174d',EHPM:'#6d28d9',EOVB:'#c2410c',EOVM:'#0e7490',EOPB:'#b91c1c',EOPM:'#155e75'};
+const PROMPTS=['둘 중 하나만 장바구니에 넣을 수 있다면?','택배 상자를 열었는데, 더 신나는 쪽은?','이번 달 나에게 주는 선물, 딱 하나만!','친구가 생일 선물 고르래요. 받고 싶은 건?','월급날 밤, 결제 버튼에 손이 먼저 가는 쪽은?','주말 아침 눈뜨자마자 쓰고 싶은 건?','경품 당첨! 하나만 들고 갈 수 있다면?','1년 내내 곁에 둘 물건 하나만 고르면?','새 집에 제일 먼저 들일 물건은?','솔직히 지금 더 갖고 싶은 쪽은?','포인트가 딱 하나 살 만큼 남았다면?','마지막! 지금 당장 문 앞에 왔으면 하는 건?'];
+const AGE_TXT={20:'트렌드에 빠른 20대',30:'바쁘지만 나를 챙기는 30대',40:'살림과 취미 사이 40대',50:'건강을 챙기기 시작한 50대',60:'여유와 관리의 60대',70:'편안함이 최고인 70대'};
+const LV=['추정이 약해요','살짝 그래요','꽤 뚜렷해요'];
+function art(c){
+  const w='#fff',home=c[1]==='H',body=c[3]==='B',prac=c[0]==='U',val=c[2]==='V';
+  const scene=home?`<path d="M18 64 50 38 82 64v22H18z" fill="${w}" fill-opacity=".22"/><path d="M12 66 50 34l38 32" fill="none" stroke="${w}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+    :`<circle cx="74" cy="30" r="9" fill="${w}" fill-opacity=".85"/><path d="M6 86 34 50l15 17 14-15 31 34z" fill="${w}" fill-opacity=".25"/>`;
+  const glyph=body?`<g fill="${w}"><rect x="33" y="68" width="34" height="6" rx="3"/><rect x="26" y="60" width="9" height="22" rx="3"/><rect x="65" y="60" width="9" height="22" rx="3"/></g>`
+    :`<g fill="none" stroke="${w}" stroke-width="4" stroke-linejoin="round"><path d="M28 62q11-6 22 0q11-6 22 0v20q-11-6-22 0q-11-6-22 0z"/><path d="M50 62v20"/></g>`;
+  const b1=prac?`<g stroke="${w}" stroke-width="3.5" stroke-linecap="round" fill="none"><circle cx="20" cy="20" r="7"/><path d="M20 8v4M20 28v4M8 20h4M28 20h4"/></g>`
+    :`<path d="M20 30s-10-6-10-12a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-10 12-10 12z" fill="${w}"/>`;
+  const b2=val?`<circle cx="${home?80:56}" cy="${home?20:18}" r="9" fill="none" stroke="${w}" stroke-width="3.5"/><path d="M${home?76:52} ${home?20:18}h8" stroke="${w}" stroke-width="3.5" stroke-linecap="round"/>`
+    :`<path d="M${home?80:56} ${home?10:8}l9 10-9 11-9-11z" fill="${w}"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="${TC[c]}"/>${scene}${glyph}${b1}${b2}</svg>`;
 }
-const byId=id=>ALL.find(o=>o.id===id);
-function score(picks){
-  const out=[];
-  AX.forEach((a,ai)=>{
-    const sc=D[a].map(()=>0), why=D[a].map(()=>[null,0]);
-    for(const o of picks){
-      const g=grams(o.x.need+' '+o.x.q);
-      D[a].forEach((p,pi)=>{
-        let w=0;
-        if(o.ai===ai&&o.pi===pi) w+=5;
-        if(g.size){let h=0;for(const b of g)if(PG[ai][pi].has(b))h++;w+=3*h/g.size}
-        sc[pi]+=w; if(w>why[pi][1])why[pi]=[o,w];
-      });
-    }
-    let best=0;sc.forEach((v,i)=>{if(v>sc[best]+1e-9)best=i});
-    let fb=false;
-    if(sc[best]<=0){best=picks.reduce((s,o)=>s+o.ai*90+o.pi*3+o.ii,0)%D[a].length;fb=true}
-    out.push({a,ai,pi:best,p:D[a][best],why:fb?null:why[best][0]});
-  });
-  return out;
-}
-const OLD=['허리','무릎','관절','혈압','영양','수면','탈모','안마','마사지','온열','돋보기','은퇴','건강','족욕','찜질','오메가','유산균','비타민','방석','지압','보온','눈','목','어깨','파스','혈당','전립선','쿠션','보청'];
-const YOUNG=['게임','레고','프라모델','드론','키보드','이어폰','헤드폰','러닝','스니커즈','캠핑','액션캠','스마트','닌텐도','클라이밍','보드','풋살','축구','자전거','테니스','기타','스피커','카메라','워치'];
-function mindAge(picks){
-  let a=45;
-  for(const o of picks){const t=o.x.need+' '+o.x.q;if(OLD.some(k=>t.includes(k)))a+=2;if(YOUNG.some(k=>t.includes(k)))a-=2}
-  return Math.max(38,Math.min(54,a));
-}
-const AGE_TXT=a=>a<=41?'마음은 아직 30대 끝자락':a<=44?'딱 지금이 전성기':a<=48?'관리 시작한 노련미':'몸을 아끼는 베테랑';
-
-/* ---------- game ---------- */
-let hand=[], chosen=[];
-const pool=()=>ALL.filter(o=>!is11(o.x)&&o.x.img);
-function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
-function deal(){
-  const keep=hand.filter(o=>chosen.includes(o.id)), used=new Set(keep.map(o=>o.ai+'-'+o.pi));
-  const rest=[];
-  for(const o of shuffle(pool().slice())){if(keep.length+rest.length>=12)break;if(chosen.includes(o.id))continue;const k=o.ai+'-'+o.pi;if(used.has(k))continue;used.add(k);rest.push(o)}
-  hand=shuffle(keep.concat(rest));drawDeal();
-}
-function drawDeal(){
-  const full=chosen.length>=5;
-  $('deal').classList.toggle('full',full);
-  $('deal').innerHTML=hand.map(o=>{const on=chosen.includes(o.id);return `<button type="button" class="pick" data-id="${o.id}" aria-pressed="${on}"><span class="ck" aria-hidden="true">✓</span><span class="im"><img src="${esc(o.x.img)}" alt="" width="300" height="300" decoding="async"></span><span class="t"><b>${esc(o.x.need)}</b><small>${esc(o.x.name)}</small></span></button>`}).join('');
-  $('cnt').innerHTML=`<span>${chosen.length}</span>/5개 골랐어요${chosen.length<3?` · ${3-chosen.length}개 더`:''}`;
-  $('see').disabled=chosen.length<3;
-}
-function skeleton(){$('deal').innerHTML=Array.from({length:12},()=>'<div class="pick sk" aria-hidden="true"><span class="im"></span><span class="t"><b>&nbsp;</b><small>&nbsp;</small></span></div>').join('')}
-$('deal').onclick=e=>{const b=e.target.closest('.pick');if(!b||!b.dataset.id)return;const id=b.dataset.id,i=chosen.indexOf(id);
-  if(i>=0)chosen.splice(i,1);else if(chosen.length<5)chosen.push(id);else{$('cnt').innerHTML='<span>5</span>/5개 — 하나를 빼고 고르세요';return}
-  drawDeal();const nb=$('deal').querySelector(`[data-id="${id}"]`);nb&&nb.focus()};
-$('shuffle').onclick=deal;
-$('see').onclick=()=>{if(chosen.length>=3)location.hash='r='+chosen.join('_')};
-
-function showResult(ids){
-  const picks=ids.map(byId).filter(Boolean);
-  if(picks.length<1){location.hash='';return}
-  const r=score(picks), age=mindAge(picks);
-  const [j,y,h]=r;
-  const whyLi=r.map(m=>m.why?`<li>${esc(m.a)} <b>${esc(m.p.n)}</b> ← ‘${esc(m.why.x.need)}’ 고른 덕분</li>`:`<li>${esc(m.a)} <b>${esc(m.p.n)}</b> ← 고른 물건 분위기로</li>`).join('');
-  $('gameIntro').hidden=true;
-  $('res').hidden=false;
-  $('res').innerHTML=`<div class="rcard"><p class="k">취향 테스트 결과 · 고른 물건 ${picks.length}개</p>
-    <h2>당신은 <em class="j">${esc(j.p.n)}</em> 직군의 <em class="y">${esc(y.p.n)}</em>,<br>취미는 <em class="h">${esc(h.p.n)}</em>!</h2>
-    <div class="age"><span>마음 나이</span><b>${age}세</b><span>${AGE_TXT(age)} · 재미로 본 숫자예요</span></div>
-    <ul class="why">${whyLi}</ul>
-    <div class="mine" aria-label="고른 물건">${picks.map(o=>`<img src="${esc(o.x.img)}" alt="${esc(o.x.need)}" title="${esc(o.x.need)}" width="48" height="48">`).join('')}</div>
-    <div class="rbtns"><button class="btn pri" type="button" id="copy">결과 링크 복사</button><button class="btn sec" type="button" id="again">다시 하기</button><button class="btn sec" type="button" id="toList">전체 목록 보기</button></div>
-    <p class="status" id="st" aria-live="polite"></p></div>
-    ${r.map(m=>`<section class="pg" style="--c:${COL[m.a]}"><h3><span class="tag">${esc(m.a)}</span>${esc(m.p.n)}에게 필요한 물건</h3><p>${esc(m.p.d)} · ${sumLine(m.p)} · <a href="#${m.ai+1}-${m.pi+1}">이 페르소나 자세히</a></p><div class="cards">${m.p.items.map(card).join('')}</div></section>`).join('')}`;
-  $('copy').onclick=async()=>{const u=location.href;let ok=false;
-    try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,text:`나는 ${j.p.n} 직군의 ${y.p.n}, 취미는 ${h.p.n}! 너는?`,url:u});ok=true}else{await navigator.clipboard.writeText(u);ok=true}}catch(e){}
-    $('st').textContent=ok?'링크를 복사했어요. 친구에게 보내 보세요.':'복사가 안 되면 주소창의 링크를 그대로 공유하세요.'};
-  $('again').onclick=()=>{chosen=[];hand=[];toGame()};
-  $('toList').onclick=()=>{location.hash=(j.ai+1)+'-'+(j.pi+1)};
+function typeGrid(){$('tgrid').innerHTML=Object.entries(MB.types).map(([k,t])=>`<li>${art(k)}<b>${k}</b>${esc(t.name)}</li>`).join('')}
+function startQuiz(){ans='';qi=0;showView('quiz');showQ(true)}
+function showView(v){$('intro').hidden=v!=='intro';$('quiz').hidden=v!=='quiz';$('res').hidden=v!=='res'}
+function itemOf(x){return MB.items[x.q]||{q:x.q,need:x.need,title:x.q,img:'',price:0}}
+function choice(side,x){const it=itemOf(x);
+  return `<button type="button" class="ch" data-s="${side}"><span class="im"><span class="ab" aria-hidden="true">${side.toUpperCase()}</span>${it.img?`<img src="${esc(it.img)}" alt="" width="300" height="300" decoding="async">`:''}</span><span class="t"><b>${esc(x.need)}</b><small>${esc(it.title)}</small><span class="p">${won(it.price)}</span></span></button>`}
+function showQ(focus){
+  const q=MB.questions[qi];
+  $('qn').textContent=`${qi+1}/12`;$('progf').style.width=(qi/12*100)+'%';$('prog').setAttribute('aria-valuenow',qi);
+  $('qq').textContent=PROMPTS[qi];
+  const p=$('pair');p.classList.remove('in');p.innerHTML=choice('a',q.a)+'<span class="vs" aria-hidden="true">VS</span>'+choice('b',q.b);
+  void p.offsetWidth;p.classList.add('in');
+  $('back').textContent=qi?'← 이전':'← 처음';
+  const n=MB.questions[qi+1];if(n)for(const x of [n.a,n.b]){const it=itemOf(x);if(it.img){const im=new Image();im.src=it.img}}
+  if(focus)$('qq').focus({preventScroll:true});
   window.scrollTo({top:0});
 }
-function showGame(){ $('res').hidden=true; $('gameIntro').hidden=false; if(!hand.length)deal(); else drawDeal(); }
+let busy=false;
+$('pair').onclick=e=>{const b=e.target.closest('.ch');if(!b||busy)return;busy=true;
+  b.classList.add('win');$('pair').querySelectorAll('.ch').forEach(o=>{if(o!==b)o.classList.add('lose')});
+  ans=ans.slice(0,qi)+b.dataset.s;
+  setTimeout(()=>{busy=false;qi++;if(qi>=12){location.hash='r='+ans}else showQ(true)},RM?90:340)};
+$('back').onclick=()=>{if(qi===0){showView('intro');return}qi--;ans=ans.slice(0,qi);showQ(true)};
+$('start').onclick=startQuiz;
+function lv(n){return `<span class="lv" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`}
+function recCards(code,age,g){const list=(MB.cells[`${code}-${age}${g}`]||[]).map(q=>MB.items[q]).filter(Boolean);
+  return list.map(x=>`<a class="card" href="${esc(x.go)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy" decoding="async" width="300" height="300"></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.title)}</div><div class="meta">${x.rating?'★ '+x.rating+' · ':''}리뷰 ${(x.rev||0).toLocaleString('ko-KR')}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">쿠팡에서 보기</span></div></div></a>`).join('')}
+function drawRec(){const {r,age,g}=rState,t=MB.types[r.code];
+  $('recH').textContent=`${r.code} ${t.name} × ${age}대 ${PPCore.GN[g]}에게 추천`;
+  $('ages').innerHTML='<span>다른 나이대로 보기</span>'+MB.ages.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${a===age}">${a}대${a===r.age.best?'<i>추정</i>':''}</button>`).join('');
+  $('gens').innerHTML='<span>성별</span>'+['F','M'].map(x=>`<button type="button" class="chip" data-g="${x}" aria-pressed="${x===g}">${PPCore.GN[x]}${x===r.gender.g?'<i>추정</i>':''}</button>`).join('');
+  $('recs').innerHTML=recCards(r.code,age,g);
+}
+function showResult(a,ageQ,gQ){
+  const r=PPCore.compute(MB,a);if(!r){toGame();return}
+  ans=a;const t=MB.types[r.code],cp=PPCore.compat(r.code);
+  const age=MB.ages.includes(ageQ)?ageQ:r.age.best, g=gQ==='F'||gQ==='M'?gQ:(r.gender.g||'F');
+  rState={r,age,g};
+  const bars=r.axes.map(x=>{const na=x.pa.length,nb=x.pb.length,win=x.win==='a';
+    const fill=win?`left:0;width:${na/3*100}%`:`right:0;width:${nb/3*100}%`;
+    const its=(win?x.pa:x.pb).map(i=>i.need).join(', ');
+    return `<li><span class="l ${win?'on':'off'}"><b>${x.a}</b> ${x.an}</span><span class="track" role="img" aria-label="${x.an} ${na} 대 ${x.bn} ${nb}"><i style="${fill}"></i></span><span class="r ${win?'off':'on'}"><b>${x.b}</b> ${x.bn}</span><span class="why">${win?x.an:x.bn} 쪽 3개 중 ${x.n}개 — ${esc(its)}</span></li>`}).join('');
+  const gtxt=r.gender.g?`이런 쇼핑 취향은 <b>${r.gender.name}</b> 쪽이 많아요`:'남녀 <b>비슷하게</b> 좋아하는 취향이에요';
+  const mate=(k,lab,why)=>`<a href="#r=${typeAns(k)}">${art(k)}<span><small>${lab}</small><b>${k} ${esc(MB.types[k].name)}</b>${why}</span></a>`;
+  $('res').innerHTML=`<div class="rcard" style="--tc:${TC[r.code]}">
+    <div class="rhead">${art(r.code)}<div><p class="rk">나의 쇼핑 MBTI</p><p class="code">${r.code}</p><h2>${esc(t.name)}</h2></div></div>
+    <p class="rdesc">${esc(t.desc)}</p>
+    <ul class="bars" aria-label="4가지 축 결과">${bars}</ul>
+    <div class="guess">
+      <div>취향 나이대 <b>${r.age.best}대</b> ${lv(r.age.conf)}<small>${AGE_TXT[r.age.best]} · ${LV[r.age.conf]}</small></div>
+      <div>${gtxt} ${r.gender.g?lv(r.gender.conf):''}<small>고른 물건 태그 기준 · ${r.gender.g?LV[r.gender.conf]:'여성 태그 '+r.gender.F+' · 남성 태그 '+r.gender.M}</small></div>
+    </div>
+    <div class="mates">${mate(cp.good,'잘 맞는 유형','<small>노는 곳·관심사는 같고 실용·감성이 달라 서로 채워 줘요</small>')}${mate(cp.bad,'정반대 유형','<small>네 가지가 다 달라 장바구니가 늘 엇갈려요</small>')}</div>
+    <div class="mine" aria-label="내가 고른 물건">${r.picks.map(x=>{const it=itemOf(x);return it.img?`<img src="${esc(it.img)}" alt="${esc(x.need)}" title="${esc(x.need)}" width="40" height="40" loading="lazy">`:''}).join('')}</div>
+    <div class="rbtns"><button class="btn pri" type="button" id="copy">결과 링크 복사</button><button class="btn sec" type="button" id="again">다시 하기</button></div>
+    <p class="status" id="st" aria-live="polite"></p></div>
+    <section class="pg" aria-labelledby="recH"><h3 id="recH"></h3><p>${esc(t.name)} 유형이 그 나이대·성별에서 좋아할 만한 물건 3가지예요. 나이대·성별을 바꿔 볼 수 있어요.</p>
+    <div class="chips" id="ages" role="group" aria-label="나이대"></div><div class="chips" id="gens" role="group" aria-label="성별"></div><div class="cards" id="recs"></div></section>`;
+  drawRec();
+  $('ages').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;rState.age=+b.dataset.a;drawRec();keepHash()};
+  $('gens').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;rState.g=b.dataset.g;drawRec();keepHash()};
+  $('copy').onclick=async()=>{const u=location.href;let ok=false;
+    try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,text:`나의 쇼핑 MBTI는 ${r.code} ${t.name}! 너는?`,url:u});ok=true}else{await navigator.clipboard.writeText(u);ok=true}}catch(e){}
+    $('st').textContent=ok?'링크를 복사했어요. 친구에게 보내 보세요.':'복사가 안 되면 주소창의 링크를 그대로 공유하세요.'};
+  $('again').onclick=()=>{toGame();startQuiz()};
+  showView('res');window.scrollTo({top:0});
+}
+function keepHash(){const {r,age,g}=rState;const def=age===r.age.best&&g===(r.gender.g||'F');try{history.replaceState(null,'','#r='+ans+(def?'':`&a=${age}&g=${g}`))}catch(e){}}
+function typeAns(code){return MB.questions.map(q=>code[q.axis]===MB.axes[q.axis].a?'a':'b').join('')}
+function showGame(){showView(ans.length&&ans.length<12&&!$('quiz').hidden?'quiz':'intro')}
 
 /* ---------- browse ---------- */
 let ax='직군',sel=0,q='';
@@ -351,21 +408,23 @@ $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();if(q&&!D[ax].some(match
 /* ---------- routing ---------- */
 function setView(v){view=v;$('game').hidden=v!=='game';$('browse').hidden=v!=='browse';
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'))}
+let dLoading=null;
+function needD(){return D?Promise.resolve(D):(dLoading=dLoading||fetch('data.json').then(r=>r.json()).then(d=>{D=d;return d}))}
 function route(){
-  if(!D)return;
   const h=decodeURIComponent(location.hash.slice(1));
   let m;
-  if((m=h.match(/^([123])-(\d+)$/))){ax=AX[m[1]-1];sel=Math.max(0,Math.min(+m[2]-1,D[ax].length-1));setView('browse');renderBrowse(false);return}
-  if(h==='list'){setView('browse');renderBrowse(true);return}
-  if((m=h.match(/^r=([\d_-]+)$/))){const ids=m[1].split('_').filter(s=>/^\d-\d+-\d$/.test(s)).slice(0,5);setView('game');chosen=ids.filter(byId);showResult(ids);return}
-  setView('game');showGame();
+  if((m=h.match(/^([123])-(\d+)$/))||h==='list'){setView('browse');needD().then(()=>{if(m){ax=AX[m[1]-1];sel=Math.max(0,Math.min(+m[2]-1,D[ax].length-1));renderBrowse(false)}else renderBrowse(true)}).catch(()=>{panel.innerHTML='<p class="empty">목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});return}
+  setView('game');
+  if(!MB)return;
+  if((m=h.match(/^r=([ab]{12})(?:&a=(\d0))?(?:&g=([FM]))?$/))){showResult(m[1],m[2]?+m[2]:null,m[3]||null);return}
+  showGame();
 }
 document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.view==='browse'){location.hash=(AX.indexOf(ax)+1)+'-'+(sel+1)}else{toGame()}};
-function toGame(){try{history.pushState(null,'',location.pathname)}catch(e){location.hash=''}route()}
+function toGame(){try{history.pushState(null,'',location.pathname)}catch(e){location.hash=''}ans='';route()}
 addEventListener('hashchange',route);
-skeleton();
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;prep();route()}).catch(()=>{$('deal').innerHTML='<p>데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+route();
+fetch('mbti-data.json').then(r=>r.json()).then(d=>{MB=d;typeGrid();$('start').disabled=false;$('start').textContent='테스트 시작하기';if(view==='game')route()}).catch(()=>{$('start').textContent='불러오지 못했어요. 새로고침해 주세요.'});
 }
 </script>
 </body>
