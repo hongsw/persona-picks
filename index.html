@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://picks.baryon.ai/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Persona Picks 쇼핑 MBTI — 16가지 유형 아이콘">
+<meta property="og:image:alt" content="Persona Picks 쇼핑 MBTI·미니게임 — 파스텔 마스코트 캐릭터">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나의 쇼핑 MBTI는? — 물건 12번 고르면 16유형">
 <meta name="twitter:description" content="A냐 B냐 물건 12번 고르면 쇼핑 성향 16유형과 추천 물건을 알려 드려요.">
@@ -239,7 +239,7 @@ footer p{margin:4px 0}
 <header class="band top"><div class="wrap">
   <div class="brand">
     <a class="logo" href="/" aria-label="Persona Picks 처음으로"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="9" cy="8" rx="3" ry="4.5" fill="#ffb3c7" transform="rotate(-20 9 8)"/><ellipse cx="23" cy="8" rx="3" ry="4.5" fill="#ffb3c7" transform="rotate(20 23 8)"/><ellipse cx="16" cy="18" rx="13" ry="12" fill="#ffb3c7"/><circle cx="12" cy="17" r="1.9" fill="#3a2e3f"/><circle cx="20" cy="17" r="1.9" fill="#3a2e3f"/><ellipse cx="8.5" cy="21" rx="2.3" ry="1.4" fill="#ff8fab"/><ellipse cx="23.5" cy="21" rx="2.3" ry="1.4" fill="#ff8fab"/><path d="M14 21.2q2 2 4 0" stroke="#3a2e3f" stroke-width="1.4" fill="none" stroke-linecap="round"/><rect x="22" y="22" width="9" height="9" rx="2" fill="#8fd3ff"/><path d="M24.5 22.5q0-3 2-3t2 3" fill="none" stroke="#3a2e3f" stroke-width="1.2"/></svg><span class="cute">Persona Picks</span></a>
-    <nav class="nav" aria-label="화면 전환"><button type="button" data-view="game">쇼핑 MBTI</button><button type="button" data-view="browse">전체 목록 보기</button></nav>
+    <nav class="nav" aria-label="화면 전환"><button type="button" data-view="game">쇼핑 MBTI</button><button type="button" data-view="games">미니게임</button><button type="button" data-view="browse">전체 목록 보기</button></nav>
   </div>
   <p class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div></header>
@@ -270,6 +270,8 @@ footer p{margin:4px 0}
   <div class="res" id="res" hidden></div>
 </div></section>
 
+<section class="band" id="games" aria-label="미니게임" hidden><div class="wrap"><div id="gm"><p class="hint">미니게임 불러오는 중…</p></div></div></section>
+
 <section class="band" id="browse" aria-labelledby="bh" hidden><div class="wrap">
   <h1 id="bh">40대 남성, 누구냐에 따라 필요한 물건이 다르다</h1>
   <p class="lede">직군·성향·취미별 페르소나 30명씩, 모두 90명에게 필요한 물건 3가지씩. 줄을 고르고 사람을 누르세요.</p>
@@ -288,7 +290,7 @@ footer p{margin:4px 0}
   <section class="about" id="about" aria-label="사이트 소개">
     <div>
       <h2>이 사이트는</h2>
-      <p>물건 고르기 12번으로 쇼핑 성향 16유형을 알려 주는 테스트와, 20~70대 남녀별로 골라 둔 추천 물건, 그리고 40대 남성 페르소나 90명의 물건 270개를 담은 쇼핑 가이드입니다. 테스트는 재미로 보는 놀이이며, 유형·나이대·성별은 미리 정해 둔 물건 태그로만 판정합니다. 고른 물건은 어디에도 저장하거나 전송하지 않습니다.</p>
+      <p>물건 고르기 12번으로 쇼핑 성향 16유형을 알려 주는 테스트와, 20~70대 남녀별로 골라 둔 추천 물건, 그리고 40대 남성 페르소나 90명의 물건 270개를 담은 쇼핑 가이드입니다. 가격 맞추기·더 비싼 건?·물건 월드컵·10만원 장바구니 미니게임도 같은 조사 상품으로 즐길 수 있어요. 테스트는 재미로 보는 놀이이며, 유형·나이대·성별은 미리 정해 둔 물건 태그로만 판정합니다. 고른 물건은 어디에도 저장하거나 전송하지 않습니다.</p>
       <p>사진·가격·리뷰가 있는 카드는 쿠팡에서 조사한 상품입니다. 아이콘 카드는 쿠팡에서 직접 찾아볼 <b>추천 검색어</b>로, 누르면 쿠팡 검색 결과가 열립니다.</p>
     </div>
     <div>
@@ -448,7 +450,8 @@ grid.onclick=e=>{const b=e.target.closest('.ps');if(!b)return;sel=+b.dataset.i;r
 $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();if(q&&!D[ax].some(match)){for(const k of AX){if(D[k].some(match)){ax=k;sel=0;break}}}renderBrowse(true)};
 
 /* ---------- routing ---------- */
-function setView(v){view=v;$('game').hidden=v!=='game';$('browse').hidden=v!=='browse';
+const T0=document.title;
+function setView(v){view=v;$('game').hidden=v!=='game';$('browse').hidden=v!=='browse';$('games').hidden=v!=='games';if(v!=='games')document.title=T0;
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'))}
 let dLoading=null;
 function needD(){return D?Promise.resolve(D):(dLoading=dLoading||fetch('data.json').then(r=>r.json()).then(d=>{D=d;return d}))}
@@ -456,17 +459,23 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   let m;
   if((m=h.match(/^([123])-(\d+)$/))||h==='list'){setView('browse');needD().then(()=>{if(m){ax=AX[m[1]-1];sel=Math.max(0,Math.min(+m[2]-1,D[ax].length-1));renderBrowse(false)}else renderBrowse(true)}).catch(()=>{panel.innerHTML='<p class="empty">목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});return}
+  if(h==='g'||/^g=/.test(h)){setView('games');needGames().then(G=>G.route(h)).catch(()=>{$('gm').innerHTML='<p class="empty">미니게임을 불러오지 못했어요. 새로고침해 주세요.</p>'});return}
   setView('game');
   if(!MB)return;
   if((m=h.match(/^r=([ab]{12})(?:&a=(\d0))?(?:&g=([FM]))?$/))){showResult(m[1],m[2]?+m[2]:null,m[3]||null);return}
   showGame();
 }
 document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.view==='browse'){location.hash=(AX.indexOf(ax)+1)+'-'+(sel+1)}else{toGame()}};
+  if(b.dataset.view==='browse'){location.hash=(AX.indexOf(ax)+1)+'-'+(sel+1)}else if(b.dataset.view==='games'){location.hash='g'}else{toGame()}};
+/* 미니게임(games.js)은 #g 주소일 때만 불러온다 */
+let gLoading=null;
+function needGames(){return gLoading=gLoading||new Promise((ok,no)=>{const s=document.createElement('script');s.src='games.js';s.onload=()=>window.PPGames?ok(window.PPGames):no();s.onerror=e=>{gLoading=null;no(e)};document.head.appendChild(s)})}
 function toGame(){try{history.pushState(null,'',location.pathname)}catch(e){location.hash=''}ans='';route()}
 addEventListener('hashchange',route);
+const mbP=fetch('mbti-data.json').then(r=>r.json());
+window.PP={esc,won,art,TC,needD,needMB:()=>mbP,toGame:()=>{toGame();window.scrollTo({top:0})}};
 route();
-fetch('mbti-data.json').then(r=>r.json()).then(d=>{MB=d;typeGrid();$('start').disabled=false;$('start').textContent='테스트 시작하기';if(view==='game')route()}).catch(()=>{$('start').textContent='불러오지 못했어요. 새로고침해 주세요.'});
+mbP.then(d=>{MB=d;typeGrid();$('start').disabled=false;$('start').textContent='테스트 시작하기';if(view==='game')route()}).catch(()=>{$('start').textContent='불러오지 못했어요. 새로고침해 주세요.'});
 }
 </script>
 <script>
