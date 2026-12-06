@@ -67,7 +67,7 @@ h1{font-weight:800;font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spac
     <div><div class="grid" id="grid"></div><div class="empty" id="none" hidden>맞는 페르소나가 없습니다.</div></div>
     <div class="panel" id="panel"></div>
   </div>
-  <p class="note">가격·리뷰 수는 2026-12-05~06 쿠팡·11번가 검색 결과(광고 제외 첫 상품)이며 할인에 따라 바뀝니다. 쿠팡 자동화 차단 이후 조사분은 11번가 상품이고, 카드에 출처를 적었습니다. 카드를 누르면 해당 쇼핑몰 상품 페이지가 열립니다.</p>
+  <p class="note">가격·리뷰 수는 2026-12-05~06 쿠팡·11번가 검색 결과(광고 제외 첫 상품)이며 할인에 따라 바뀝니다. 쿠팡 자동화 차단 이후 조사분은 11번가 상품이고, 카드에 출처를 적었습니다. 카드를 누르면 쿠팡 상품 페이지가 열립니다(11번가에서 조사한 상품은 쿠팡의 같은 검색어 결과로 연결).</p>
 </div></section>
 
 <script>
@@ -88,7 +88,7 @@ function render(){
   const p=D[ax][sel];
   if(!list.length){panel.innerHTML='';return}
   const sum=p.items.reduce((s,x)=>s+(x.price||0),0);
-  panel.innerHTML=`<div class="ph"><h2>${esc(p.n)}</h2><p>${esc(p.d)} · 3개 합계 <span class="sum">${won(sum)}</span></p></div><div class="cards">${p.items.map(x=>x.url?`<a class="card" href="${esc(x.url)}"><div class="im">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:'<em>사진 없음</em>'}</div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">${x.src?esc(x.src)+' · ':''}리뷰 ${(x.rev||0).toLocaleString('ko-KR')}${x.rocket?' · 내일 도착':''}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">${x.src?esc(x.src):'쿠팡'}에서 보기</span></div></div></a>`:`<a class="card" href="https://www.coupang.com/np/search?q=${encodeURIComponent(x.q)}"><div class="im"><em>직접 검색</em></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">"${esc(x.q)}"</div><div class="meta">자동 조사 전 — 쿠팡 검색 결과로 연결</div><div class="row"><span class="pr"></span><span class="go">쿠팡에서 찾기</span></div></div></a>`).join('')}</div>`;
+  panel.innerHTML=`<div class="ph"><h2>${esc(p.n)}</h2><p>${esc(p.d)} · 3개 합계 <span class="sum">${won(sum)}</span></p></div><div class="cards">${p.items.map(x=>x.url?`<a class="card" href="${esc(x.go||x.url)}" target="_blank" rel="sponsored noopener"><div class="im">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:'<em>사진 없음</em>'}</div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">${x.src?esc(x.src)+' · ':''}리뷰 ${(x.rev||0).toLocaleString('ko-KR')}${x.rocket?' · 내일 도착':''}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">${esc(x.gol||((x.src||'쿠팡')+'에서 보기'))}</span></div></div></a>`:`<a class="card" href="https://www.coupang.com/np/search?q=${encodeURIComponent(x.q)}"><div class="im"><em>직접 검색</em></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">"${esc(x.q)}"</div><div class="meta">자동 조사 전 — 쿠팡 검색 결과로 연결</div><div class="row"><span class="pr"></span><span class="go">쿠팡에서 찾기</span></div></div></a>`).join('')}</div>`;
   try{history.replaceState(null,'','#'+(Object.keys(D).indexOf(ax)+1)+'-'+(sel+1))}catch(e){}
 }
 tabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;ax=b.dataset.ax;sel=0;render()};
