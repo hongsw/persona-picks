@@ -5,7 +5,17 @@ M=json.load(open(os.path.join(ROOT,'mbti.json')));D=json.load(open(os.path.join(
 CACHE=os.path.join(ROOT,'tools','research.json')
 res=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 dq={i['q'] for a in D.values() for p in a for i in p['items'] if i.get('src')!='11번가'}
-want=[q for q in M['need'] if q not in dq and (q not in res or res[q].get('status')=='err')]
+import re,shutil
+def diskok(): return shutil.disk_usage('/System/Volumes/Data').free>3*2**30
+if os.environ.get('SRC')=='expand':  # tools/expand.txt 확장 키워드
+  M['tier']={}
+  for line in open(os.path.join(ROOT,'tools','expand.txt')):
+    m=re.match(r'([UE][HO][VP][BM]) (.+)',line.strip())
+    if m:
+      for part in m.group(2).split(';'): M['tier'].setdefault(part.split('/')[0].strip(),m.group(1)[2])
+  src=list(M['tier'])
+else: src=list(M['need'])
+want=[q for q in src if q not in dq and (q not in res or (res[q].get('status')=='err' and os.environ.get('RETRY')))]
 LIMIT=int(os.environ.get('LIMIT','9999'));want=want[:LIMIT]
 print(len(want),'todo',flush=True)
 W=os.path.expanduser('~/dev/webclaw/bin/webclaw.cjs');N='webclaw@chrome-k70n';SP='mbtiq'
@@ -38,6 +48,7 @@ for(const [q,tier] of QS){
 return out;"""
 k=0;errs=0;B=int(os.environ.get('BATCH','6'))
 while k<len(want):
+  if not diskok(): print('STOP disk<3GB',flush=True); break
   b=want[k:k+B]
   js=JS%{'sp':SP,'qs':json.dumps([[q,M['tier'].get(q,'V')] for q in b],ensure_ascii=False)}
   fn=os.path.join(os.environ.get('TMPDIR','/tmp'),'mbtiq.js');open(fn,'w').write(js)
