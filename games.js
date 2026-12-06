@@ -36,11 +36,16 @@
 
   /* ---------- 공용 조각 ---------- */
   const NOTE = '<p class="gnote">가격은 2026-12-05~06 쿠팡 조사 시점 기준이에요. 지금 가격은 쿠팡에서 확인하세요.</p>';
+  const SZ = PP.SZ, buy = x => PP.buyA(x.go);
   function card(x, extra) {
-    return `<a class="card" href="${esc(x.go)}" target="_blank" rel="sponsored noopener"><div class="im"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" decoding="async" width="300" height="300"></div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">${extra || ((x.rating ? '★ ' + x.rating + ' · ' : '') + '리뷰 ' + (x.rev || 0).toLocaleString('ko-KR'))}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">쿠팡에서 보기</span></div></div></a>`;
+    return `<a class="card" href="${esc(x.go)}" target="_blank" rel="${PP.relOf(x.go)}"><div class="im">${PP.pic(x.img, x.name, SZ.card)}</div><div class="bd"><div class="need">${esc(x.need)}</div><div class="nm">${esc(x.name)}</div><div class="meta">${PP.badge(PP.shopName(x.go))} ${extra || ((x.rating ? '★ ' + x.rating + ' · ' : '') + '리뷰 ' + (x.rev || 0).toLocaleString('ko-KR'))}</div><div class="row"><span class="pr">${won(x.price)}</span><span class="go">바로 구매 ↗</span></div></div></a>`;
   }
-  function pic(x, cls) { return `<span class="im ${cls || ''}"><img src="${esc(x.img)}" alt="" width="300" height="300" decoding="async"></span>` }
-  function preload(xs) { for (const x of xs) if (x && x.img) { const im = new Image(); im.src = x.img } }
+  /* 사진: WebP(+JPEG 폴백)·적정 크기는 index.html 의 PP.pic 이 고른다 */
+  function pic(x, sizes, o) { return `<span class="im">${PP.pic(x.img, '', sizes || SZ.q, o || { eager: 1 })}</span>` }
+  function thumb(x, w) { return `<a href="${esc(x.go)}" target="_blank" rel="${PP.relOf(x.go)}" title="${esc(x.need)} 바로 구매">${PP.pic(x.img, x.need + ' 바로 구매', SZ.th, { w: w || 40, h: w || 40 })}</a>` }
+  /* A/B 카드: 선택 버튼 밖에 작은 바로 구매 링크(later=정답 공개 전에는 숨김) */
+  function chw(x, k, price, later) { return `<div class="chw"><button type="button" class="ch" data-k="${k}"><span class="im"><span class="ab" aria-hidden="true">${'AB'[k]}</span>${PP.pic(x.img, '', SZ.q, { eager: 1, hi: 1 })}</span><span class="t"><b>${esc(x.need)}</b><small>${esc(x.name)}</small><span class="p${later ? ' hp' : ''}">${price}</span></span></button>${PP.buyA(x.go, later ? 'buy later' : 'buy')}</div>` }
+  function preload(xs, sizes) { for (const x of xs) if (x && x.img) PP.warm(x.img, sizes || SZ.q) }
   function best(id, v) { const k = 'pp_best_' + id; let b = 0; try { b = +localStorage.getItem(k) || 0; if (v != null && v > b) { localStorage.setItem(k, v); } } catch (e) { } return b }
   function shareUrl(q) { return location.origin + location.pathname + '#' + q }
   async function share(q, text) {
@@ -113,12 +118,12 @@
     intro(g, P, '', seed => pool().then(all => {
       setHash('g=price&s=' + seed);
       const items = pickN(all.filter(x => x.price >= 3000 && x.price <= 1500000), 5, rng(seed + ':price'));
-      preload(items);
+      preload(items, SZ.big);
       const res = []; let i = 0;
       function round() {
         const x = items[i]; let guess = 30000;
         $('gm').innerHTML = `<div class="qtop"><a class="btn sec sm" href="#g">← 그만</a><div class="prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${i}"><span style="width:${i / 5 * 100}%"></span></div><b class="qn">${i + 1}/5</b></div>
-          <div class="pgame"><div class="pimg in">${pic(x)}</div>
+          <div class="pgame"><div class="pimg in">${pic(x, SZ.big, { eager: 1, hi: 1 })}</div>
           <div class="pctl"><p class="pneed">${esc(x.need)}</p><h2 class="pname" id="pq" tabindex="-1">${esc(x.name)}</h2>
           <label class="plab" for="pin">이 물건, 얼마일까요?</label>
           <div class="pinrow"><button type="button" class="btn sec pm" data-d="-1" aria-label="조금 내리기">−</button><span class="pinw"><input id="pin" inputmode="numeric" autocomplete="off" aria-describedby="pnote"><span>원</span></span><button type="button" class="btn sec pm" data-d="1" aria-label="조금 올리기">+</button></div>
@@ -142,7 +147,7 @@
           res.push({ x, guess, s, err });
           [inp, sl, $('pgo')].forEach(e => e.disabled = true); $('gm').querySelectorAll('.pm').forEach(b => b.disabled = true);
           const msg = err <= 5 ? '소름! 거의 정확해요' : err <= 15 ? '와, 감이 좋아요' : err <= 35 ? '꽤 가까워요' : err <= 70 ? '음… 아쉬워요' : '앗, 많이 빗나갔어요';
-          $('prev').innerHTML = `<div class="reveal"><p>실제 가격 <b class="real" id="real">${won(x.price)}</b></p><p class="rmeta">내 답 ${won(guess)} · 오차 ${err}% → <b class="plus">+${s}점</b></p><p class="rmsg cute">${msg}</p>
+          $('prev').innerHTML = `<div class="reveal"><p>실제 가격 <b class="real" id="real">${won(x.price)}</b></p><p class="rmeta">내 답 ${won(guess)} · 오차 ${err}% → <b class="plus">+${s}점</b></p><p class="rmsg cute">${msg}</p><p class="rbuy">${buy(x)}</p>
             <button class="btn pri wide" type="button" id="pnext">${i < 4 ? '다음 문제 →' : '결과 보기'}</button></div>`;
           countUp($('real'), x.price);
           $('pnext').onclick = () => { i++; i < 5 ? round() : end() };
@@ -155,7 +160,7 @@
         const [gr, t] = grade(total, [[450, 'S', '가격표 인간 스캐너'], [380, 'A', '쿠팡 고인물'], [280, 'B', '장바구니 베테랑'], [150, 'C', '아직은 새내기 쇼퍼'], [0, 'D', '가격표는 보고 사는 걸로']]);
         endScreen(g, {
           big: total + '점', title: `${gr}등급 · ${t}`, desc: `500점 만점에 ${total}점! 평균 오차 ${Math.round(res.reduce((a, r) => a + r.err, 0) / 5)}%예요.`,
-          body: `<ol class="rlist">${res.map(r => `<li><img src="${esc(r.x.img)}" alt="" width="40" height="40"><span>${esc(r.x.need)}<small>내 답 ${won(r.guess)} · 실제 ${won(r.x.price)}</small></span><b>+${r.s}</b></li>`).join('')}</ol>`,
+          body: `<ol class="rlist">${res.map(r => `<li>${thumb(r.x)}<span>${esc(r.x.need)}<small>내 답 ${won(r.guess)} · 실제 ${won(r.x.price)} · ${buy(r.x)}</small></span><b>+${r.s}</b></li>`).join('')}</ol>`,
           q: `g=price&s=${seed}&sc=${total}`, shareText: `가격 맞추기 ${total}점(${gr}등급)! 같은 문제로 도전해 봐`,
           cardsTitle: '이번 판에 나온 물건', cards: items, again: () => { location.hash = 'g=price'; }
         });
@@ -190,7 +195,7 @@
         const [A, B] = pairs[i]; busy = false; preload(pairs[i + 1] || []);
         $('gm').innerHTML = `<div class="qtop"><a class="btn sec sm" href="#g">← 그만</a><p class="streak">연속 <b id="stk">${streak}</b>번 정답</p><b class="qn">최고 ${Math.max(best('hilo'), streak)}</b></div>
           <h2 class="qq" id="hq" tabindex="-1">둘 중 더 <em>비싼</em> 물건은?</h2>
-          <div class="pair in" id="hp">${[A, B].map((x, k) => `<button type="button" class="ch" data-k="${k}"><span class="im">${'<span class="ab" aria-hidden="true">' + 'AB'[k] + '</span>'}<img src="${esc(x.img)}" alt="" width="300" height="300" decoding="async"></span><span class="t"><b>${esc(x.need)}</b><small>${esc(x.name)}</small><span class="p hp">???원</span></span></button>`).join('<span class="vs" aria-hidden="true">VS</span>')}</div>
+          <div class="pair in" id="hp">${[A, B].map((x, k) => chw(x, k, '???원', 1)).join('<span class="vs" aria-hidden="true">VS</span>')}</div>
           <div id="hres" aria-live="polite"></div>${NOTE}`;
         $('hq').focus({ preventScroll: true }); top();
         $('hp').onclick = e => {
@@ -198,6 +203,7 @@
           const k = +b.dataset.k, win = pairs[i][k].price > pairs[i][1 - k].price;
           seen.push(A, B);
           $('hp').querySelectorAll('.ch').forEach((c, j) => { c.disabled = true; c.querySelector('.hp').textContent = won(pairs[i][j].price); c.classList.add(pairs[i][j].price > pairs[i][1 - j].price ? 'win' : 'lose'); if (j === k && !win) c.classList.add('bad') });
+          $('hp').querySelectorAll('.buy.later').forEach(a => a.classList.remove('later'));
           if (win) {
             streak++; $('stk').textContent = streak; best('hilo', streak);
             $('hres').innerHTML = `<p class="hok cute">정답! ${streak}연속 🎉</p>`;
@@ -238,7 +244,7 @@
       let friendWin = '';
       if (okSeed(seed0) && /^\d{1,2}$/.test(w || '')) {
         const list = pickN(cupFilter(all, c), 16, rng(seed0 + ':cup:' + c)); const x = list[+w];
-        if (x) friendWin = `<div class="fbox fwin"><img src="${esc(x.img)}" alt="" width="56" height="56"><span>친구의 최애템은 <b>${esc(x.need)}</b>! 같은 16강으로 나는 뭘 고를까요?</span></div>`;
+        if (x) friendWin = `<div class="fbox fwin">${thumb(x, 56)}<span>친구의 최애템은 <b>${esc(x.need)}</b>! 같은 16강으로 나는 뭘 고를까요? ${buy(x)}</span></div>`;
       }
       const chips = () => `<div class="chips" id="cage" role="group" aria-label="나이대"><span>나이대</span>${['', ...AGES].map(a => `<button type="button" class="chip" data-a="${a}" aria-pressed="${(c.match(/^\d0/) || [''])[0] === String(a)}">${a ? a + '대' : '전체'}</button>`).join('')}</div>
         <div class="chips" id="cgen" role="group" aria-label="성별"><span>성별</span>${[['', '전체'], ['F', '여성'], ['M', '남성']].map(([k, n]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${(c.match(/[FM]$/) || [''])[0] === k}">${n}</button>`).join('')}</div>`;
@@ -259,7 +265,7 @@
           if (cur[m * 2 + 2]) preload([cur[m * 2 + 2].x, cur[m * 2 + 3].x]);
           $('gm').innerHTML = `<div class="qtop"><a class="btn sec sm" href="#g">← 그만</a><div class="prog" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${log.length}"><span style="width:${log.length / 15 * 100}%"></span></div><b class="qn">${RN[n]} ${n > 2 ? (m + 1) + '/' + (n / 2) : ''}</b></div>
             <h2 class="qq" id="cq" tabindex="-1">${n === 2 ? '대망의 결승! 최애템은?' : '더 갖고 싶은 쪽은?'}<small class="cl">${cupLabel(c)}</small></h2>
-            <div class="pair in" id="cp">${[A, B].map((o, k) => `<button type="button" class="ch" data-k="${k}"><span class="im"><span class="ab" aria-hidden="true">${'AB'[k]}</span><img src="${esc(o.x.img)}" alt="" width="300" height="300" decoding="async"></span><span class="t"><b>${esc(o.x.need)}</b><small>${esc(o.x.name)}</small><span class="p">${won(o.x.price)}</span></span></button>`).join('<span class="vs" aria-hidden="true">VS</span>')}</div>
+            <div class="pair in" id="cp">${[A, B].map((o, k) => chw(o.x, k, won(o.x.price))).join('<span class="vs" aria-hidden="true">VS</span>')}</div>
             <p class="hint c">더 끌리는 쪽을 누르면 다음 대결로 넘어가요</p>${NOTE}`;
           $('cq').focus({ preventScroll: true }); top();
           $('cp').onclick = e => {
@@ -277,7 +283,7 @@
         function end(champ, runner) {
           endScreen(g, {
             big: '최애템', title: champ.x.need, desc: `${cupLabel(c)} 16강에서 15번의 대결 끝에 고른 나의 최애템이에요.`,
-            body: `<div class="champ">${pic(champ.x)}<div><p class="rk">우승</p><b>${esc(champ.x.name)}</b><p class="pr">${won(champ.x.price)} <small>(조사 시점)</small></p><p class="rk">준우승 · ${esc(runner.x.need)}</p></div></div>`,
+            body: `<div class="champ">${pic(champ.x, SZ.mid)}<div><p class="rk">우승</p><b>${esc(champ.x.name)}</b><p class="pr">${won(champ.x.price)} <small>(조사 시점)</small> ${buy(champ.x)}</p><p class="rk">준우승 · ${esc(runner.x.need)}</p></div></div>`,
             q: `g=cup&s=${seed}${c ? '&c=' + c : ''}&w=${champ.k}`, shareText: `물건 월드컵 내 최애템은 ${champ.x.need}! 너는 뭐 골라?`,
             cardsTitle: '우승 · 준우승 · 4강', cards: [champ.x, runner.x, ...semis.map(o => o.x)], again: () => { location.hash = 'g=cup' + (c ? '&c=' + c : ''); }
           });
@@ -296,7 +302,7 @@
     intro(g, P, '', seed => pool().then(all => {
       setHash('g=budget&s=' + seed);
       const shelf = pickN(all.filter(x => x.price >= 3000 && x.price <= 60000), 12, rng(seed + ':budget'));
-      preload(shelf);
+      preload(shelf, SZ.feed);
       const on = new Set();
       // 최고 조합(12개 → 4096가지 전부 따져 봄)
       const score = set => { let h = 0, sp = 0; set.forEach(k => { h += hearts(shelf[k]) * 10; sp += shelf[k].price }); return sp > BUDGET ? -1 : h + Math.round(sp / BUDGET * 30) };
@@ -308,7 +314,7 @@
         $('gm').innerHTML = `<div class="qtop"><a class="btn sec sm" href="#g">← 그만</a><p class="streak">예산 <b>${won(BUDGET)}</b></p></div>
           <h2 class="qq" id="bq" tabindex="-1">10만원으로 뭘 담을까요?</h2>
           <p class="hint">♥ 하트는 리뷰가 많고 평이 좋을수록 커요. 다시 누르면 빼요.</p>
-          <ul class="shelf" id="shelf">${shelf.map((x, k) => { const sel = on.has(k), dis = !sel && x.price > left; return `<li><button type="button" class="sh" data-k="${k}" aria-pressed="${sel}" ${dis ? 'disabled' : ''}>${pic(x)}<span class="t"><b>${esc(x.need)}</b><small>${esc(x.name)}</small><span class="row2"><span class="p">${won(x.price)}</span><span class="ht" aria-label="하트 ${hearts(x)}개">${'♥'.repeat(hearts(x))}</span></span></span><span class="tick" aria-hidden="true">${sel ? '담음' : dis ? '예산 초과' : '+ 담기'}</span></button></li>` }).join('')}</ul>
+          <ul class="shelf" id="shelf">${shelf.map((x, k) => { const sel = on.has(k), dis = !sel && x.price > left; return `<li><button type="button" class="sh" data-k="${k}" aria-pressed="${sel}" ${dis ? 'disabled' : ''}>${pic(x, SZ.feed)}<span class="t"><b>${esc(x.need)}</b><small>${esc(x.name)}</small><span class="row2"><span class="p">${won(x.price)}</span><span class="ht" aria-label="하트 ${hearts(x)}개">${'♥'.repeat(hearts(x))}</span></span></span><span class="tick" aria-hidden="true">${sel ? '담음' : dis ? '예산 초과' : '+ 담기'}</span></button>${buy(x)}</li>` }).join('')}</ul>
           ${NOTE}
           <div class="bbar" role="region" aria-label="장바구니"><div class="bin"><span>남은 돈 <b id="left">${won(left) || '0원'}</b></span><span>${on.size}개 · 쓴 돈 ${won(sp) || '0원'}</span></div><div class="prog"><span style="width:${sp / BUDGET * 100}%"></span></div><button class="btn pri wide" type="button" id="bgo" ${on.size ? '' : 'disabled'}>계산하기</button></div>`;
         $('shelf').onclick = e => { const b = e.target.closest('.sh'); if (!b || b.disabled) return; const k = +b.dataset.k; on.has(k) ? on.delete(k) : on.add(k); const y = scrollY; draw(); window.scrollTo({ top: y }); const nb = $('shelf').querySelector(`[data-k="${k}"]`); nb && nb.focus({ preventScroll: true }); nb && !RM && nb.classList.add('pop') };
@@ -320,7 +326,7 @@
         const same = bestSet.length === mine.length && bestSet.every(k => on.has(k));
         endScreen(g, {
           big: s + '점', title: `${gr}등급 · ${t}`, desc: `${mine.length}개 담고 ${won(sp)} 썼어요(남은 돈 ${won(BUDGET - sp) || '0원'}). 최고 조합 ${bestS}점의 ${pct}%예요.`,
-          body: `<p class="rk">점수 = 하트 × 10 + 예산 사용률 보너스(최대 30)</p>${same ? '<p class="fbox">최고 조합과 똑같이 담았어요! 👑</p>' : `<div class="bcmp"><div><p class="rk">내 장바구니</p><div class="mine">${mine.map(k => `<img src="${esc(shelf[k].img)}" alt="${esc(shelf[k].need)}" title="${esc(shelf[k].need)}" width="40" height="40">`).join('')}</div></div><div><p class="rk">최고 조합 ${bestS}점</p><div class="mine">${bestSet.map(k => `<img src="${esc(shelf[k].img)}" alt="${esc(shelf[k].need)}" title="${esc(shelf[k].need)}" width="40" height="40">`).join('')}</div></div></div>`}`,
+          body: `<p class="rk">점수 = 하트 × 10 + 예산 사용률 보너스(최대 30)</p>${same ? '<p class="fbox">최고 조합과 똑같이 담았어요! 👑</p>' : `<div class="bcmp"><div><p class="rk">내 장바구니</p><div class="mine">${mine.map(k => thumb(shelf[k])).join('')}</div></div><div><p class="rk">최고 조합 ${bestS}점</p><div class="mine">${bestSet.map(k => thumb(shelf[k])).join('')}</div></div></div>`}`,
           q: `g=budget&s=${seed}&sc=${s}`, shareText: `10만원 장바구니 ${s}점(${gr}등급)! 같은 진열대로 도전해 봐`,
           cardsTitle: '내가 담은 물건', cards: mine.map(k => shelf[k]), again: () => { location.hash = 'g=budget'; }
         });
@@ -358,7 +364,7 @@
 .gintro svg{width:clamp(88px,16vw,128px);height:auto;flex:none;animation:hop 2.4s ease-in-out infinite}
 .gintro .lede{margin-bottom:6px}
 .fbox{background:var(--lem);border-radius:18px;padding:10px 14px;font-size:14px;margin:12px 0}
-.fwin{display:flex;gap:10px;align-items:center}.fwin img{background:#fff;border-radius:12px;padding:3px;object-fit:contain;flex:none}
+.fwin{display:flex;gap:10px;align-items:center}.fwin a{flex:none}.fwin .buy{display:inline-flex;min-height:28px;padding:2px 8px}.fwin img{background:#fff;border-radius:12px;padding:3px;object-fit:contain;flex:none}
 .btn.wide{width:100%;justify-content:center;min-height:54px;font-size:17px;margin-top:12px}
 .qtop .streak{flex:1;margin:0;font-size:15px}
 .qq em{font-style:normal;color:var(--c)}
@@ -395,6 +401,10 @@
 .champ .im{width:120px;height:120px;flex:none;background:#fff;border-radius:18px;position:relative;display:block}
 .champ .im img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
 .champ b{display:block;font-size:15px;line-height:1.35}.champ .pr{margin:4px 0;font-size:17px}.champ .pr small{font-size:11px;color:var(--mute);font-weight:400}
+.rbuy{margin:2px 0 0!important}.rbuy .buy{padding-left:0}
+.rlist small .buy{min-height:24px;padding:0 4px;font-size:11.5px}.rlist a:first-child{flex:none}
+.champ .pr .buy{vertical-align:middle;min-height:26px;padding:2px 8px}
+.shelf li{display:flex;flex-direction:column}.shelf .sh{flex:1;height:auto}
 .shelf{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .sh{width:100%;height:100%;border:3px solid transparent;background:var(--card);border-radius:22px;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 5px 0 var(--rule);transition:transform .25s var(--squish),border-color .15s,opacity .2s;touch-action:manipulation}
 .sh:not(:disabled):hover{border-color:var(--c);transform:translateY(-3px)}
