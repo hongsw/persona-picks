@@ -519,7 +519,7 @@ function showResult(a,ageQ,gQ){
     </div>
     <div class="mates">${mate(cp.good,'잘 맞는 유형','<small>노는 곳·관심사는 같고 실용·감성이 달라 서로 채워 줘요</small>')}${mate(cp.bad,'정반대 유형','<small>네 가지가 다 달라 장바구니가 늘 엇갈려요</small>')}</div>
     <div class="mine" aria-label="내가 고른 물건">${r.picks.map(x=>{const it=itemOf(x);return it.img?`<a href="${esc(it.go)}" target="_blank" rel="${relOf(it.go)}" title="${esc(x.need)} 바로 구매">${pic(it.img,x.need+' 바로 구매',SZ.th,{w:40,h:40})}</a>`:''}).join('')}</div>
-    <div class="rbtns"><button class="btn pri" type="button" id="copy">결과 링크 복사</button><button class="btn sec" type="button" id="again">다시 하기</button></div>
+    <div class="rbtns"><button class="btn pri" type="button" id="img">${SHARE_FILES?'결과 이미지 공유':'결과 이미지 저장'}</button><button class="btn sec" type="button" id="copy">결과 링크 복사</button><button class="btn sec" type="button" id="again">다시 하기</button></div>
     <p class="status" id="st" aria-live="polite"></p></div>
     <section class="pg" aria-labelledby="recH"><h3 id="recH"></h3><p>${esc(t.name)} 유형이 그 나이대·성별에서 좋아할 만한 물건 3가지예요. 나이대·성별을 바꿔 볼 수 있어요.</p>
     <div class="chips" id="ages" role="group" aria-label="나이대"></div><div class="chips" id="gens" role="group" aria-label="성별"></div><div class="cards" id="recs"></div></section>
@@ -528,12 +528,88 @@ function showResult(a,ageQ,gQ){
   drawRec();
   $('ages').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;rState.age=+b.dataset.a;drawRec();keepHash()};
   $('gens').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;rState.g=b.dataset.g;drawRec();keepHash()};
-  $('copy').onclick=async()=>{const u=location.href;let ok=false;
-    try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,text:`나의 쇼핑 MBTI는 ${r.code} ${t.name}! 너는?`,url:u});ok=true}else{await navigator.clipboard.writeText(u);ok=true}}catch(e){}
-    $('st').textContent=ok?'링크를 복사했어요. 친구에게 보내 보세요.':'복사가 안 되면 주소창의 링크를 그대로 공유하세요.'};
+  const shareText=`나의 쇼핑 MBTI는 ${r.code} ${t.name}! 너는?`;
+  $('copy').onclick=async()=>{const u=shareUrl('result_link');let msg='복사가 안 되면 주소창의 링크를 그대로 공유하세요.';
+    try{if(navigator.share&&COARSE){await navigator.share({title:document.title,text:shareText,url:u});msg='공유했어요. 친구 결과도 물어보세요!'}else{await navigator.clipboard.writeText(u);msg='링크를 복사했어요. 친구에게 보내 보세요.'}}catch(e){if(e&&e.name==='AbortError')msg=''}
+    $('st').textContent=msg};
+  const key=a;cardFor(r);
+  $('img').onclick=async()=>{const b=$('img');b.disabled=true;let msg='';
+    try{const blob=await cardFor(r);if(key!==ans)return;const name=`shopping-mbti-${r.code}.png`;
+      const file=new File([blob],name,{type:'image/png'}),data={files:[file],title:document.title,text:shareText+' '+shareUrl('result_card')};
+      let shared=false;
+      if(SHARE_FILES&&navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);shared=true;msg='이미지를 공유했어요. 스토리에 올려 보세요!'}catch(e){if(e&&e.name==='AbortError'){shared=true}}}
+      if(!shared){saveBlob(blob,name);msg='결과 이미지를 저장했어요. 스토리·피드에 올려 보세요!'}
+    }catch(e){msg='이미지를 만들지 못했어요. 결과 링크 복사를 이용해 주세요.'}
+    b.disabled=false;$('st').textContent=msg};
   $('again').onclick=()=>{toGame();startQuiz()};
   $('fmore').onclick=()=>feedMore();
   showView('res');window.scrollTo({top:0});
+}
+/* ---------- 결과 이미지 카드(9:16, 1080x1920) — 브라우저 안에서만 그리고 어디에도 보내지 않음 ---------- */
+const COARSE=matchMedia('(pointer:coarse)').matches;
+const SHARE_FILES=(()=>{try{return COARSE&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})}catch(e){return false}})();
+function shareUrl(medium){return location.origin+location.pathname+'?utm_source=share&utm_medium='+medium+location.hash}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function darkc(hex,w){const n=parseInt(hex.slice(1),16),f=v=>Math.round(v*(1-w)).toString(16).padStart(2,'0');return '#'+f(n>>16)+f(n>>8&255)+f(n&255)}
+const cardCache={};
+const juaReady=()=>[...document.fonts].some(f=>f.family.replace(/["']/g,'')==='CardJua'&&f.status==='loaded');
+/* 페이지 글꼴은 display=optional이라 늦게 받으면 그 문서에선 끝까지 대체 글꼴로 그려진다(canvas 포함).
+   카드는 같은 글꼴을 display=block·별도 이름으로 한 번 더 등록해 확실히 Jua로 그린다. 결과 데이터는 보내지 않는다. */
+let cardFontP=null;
+function cardFonts(){return cardFontP=cardFontP||fetch('https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Jua&display=block').then(r=>r.ok?r.text():'').then(css=>{if(!css)return;const st=document.createElement('style');
+  st.textContent=css.replace(/font-family:\s*'Jua'/g,"font-family:'CardJua'").replace(/font-family:\s*'Figtree'/g,"font-family:'CardFig'");document.head.appendChild(st)}).catch(()=>{cardFontP=null})}
+function cardFor(r){const k=ans;return cardCache[k]=cardCache[k]||drawCard(r).then(b=>{if(!juaReady())delete cardCache[k];return b},e=>{delete cardCache[k];throw e})}
+function svgImage(svg,size){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" `))})}
+async function drawCard(r){
+  const W=1080,H=1920,t=MB.types[r.code],k=TC[r.code],kd=darkc(k,.18),ink='#3a2e3f',mute='#76687c';
+  const J='CardJua,Jua,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif',S='CardFig,Figtree,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
+  const words=r.code+t.name+t.desc+AGE_TXT[r.age.best]+'나의 쇼핑 MBTI 취향 나이대 너는? 물건 12번 고르면 나와요 '+MB.axes.map(x=>x.a+x.an+x.b+x.bn).join('')+'0123456789대';
+  await cardFonts();
+  try{await Promise.race([Promise.all([document.fonts.load('80px CardJua',words),document.fonts.load('800 40px CardFig','PERSONA PICKS picks.baryon.ai'),document.fonts.load('600 40px CardFig',words)]),new Promise(z=>setTimeout(z,2500))])}catch(e){}
+  const icon=await svgImage(art(r.code),760);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const rr=(px,py,w,h,rad)=>{x.beginPath();x.moveTo(px+rad,py);x.arcTo(px+w,py,px+w,py+h,rad);x.arcTo(px+w,py+h,px,py+h,rad);x.arcTo(px,py+h,px,py,rad);x.arcTo(px,py,px+w,py,rad);x.closePath()};
+  const dot=(cx,cy,rad)=>{x.beginPath();x.arc(cx,cy,rad,0,Math.PI*2);x.fill()};
+  const sp=v=>{if('letterSpacing' in x)x.letterSpacing=v};
+  // 배경: 유형색 파스텔(테마와 무관하게 고정 색이라 다크/라이트 어디서 봐도 같다)
+  const bg=x.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,mixc(k,.9));bg.addColorStop(1,mixc(k,.76));x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.fillStyle=k;x.globalAlpha=.09;dot(1000,170,280);dot(40,1260,200);dot(990,1640,150);x.globalAlpha=.16;dot(130,240,26);dot(960,1010,18);dot(170,1700,14);x.globalAlpha=1;
+  x.textAlign='center';x.textBaseline='alphabetic';
+  sp('10px');x.font=`800 34px ${S}`;x.fillStyle=kd;x.fillText('PERSONA PICKS',W/2,150);sp('0px');
+  x.font=`62px ${J}`;x.fillStyle=ink;x.fillText('나의 쇼핑 MBTI는',W/2,232);
+  // 마스코트
+  x.save();x.shadowColor='rgba(58,46,63,.22)';x.shadowBlur=50;x.shadowOffsetY=18;x.fillStyle='#fff';rr(W/2-170,280,340,340,96);x.fill();x.restore();
+  x.drawImage(icon,W/2-160,290,320,320);
+  // 유형 코드·이름·설명
+  sp('18px');x.font=`210px ${J}`;x.fillStyle=kd;x.fillText(r.code,W/2+9,820);sp('0px');
+  x.font=`88px ${J}`;x.fillStyle=ink;x.fillText(t.name,W/2,926,W-120);
+  x.font=`600 40px ${S}`;x.fillStyle=mute;
+  const lines=[];let line='';for(const w of t.desc.split(' ')){const tryL=line?line+' '+w:w;if(x.measureText(tryL).width>880&&line){lines.push(line);line=w}else line=tryL}lines.push(line);
+  lines.slice(0,2).forEach((l,i)=>x.fillText(l,W/2,992+i*54));
+  // 4축 패널
+  const py=lines.length>1?1100:1060,ph=4*92+44;
+  x.save();x.shadowColor='rgba(58,46,63,.16)';x.shadowBlur=40;x.shadowOffsetY=14;x.fillStyle='#fff';rr(70,py,W-140,ph,56);x.fill();x.restore();
+  r.axes.forEach((a,i)=>{const cy=py+22+46+i*92,winA=a.win==='a',tx0=386,tx1=694,tw=tx1-tx0;
+    x.textBaseline='middle';
+    x.textAlign='left';x.font=winA?`48px ${J}`:`40px ${J}`;x.fillStyle=winA?kd:'#b3a5ba';x.fillText(`${a.a} ${a.an}`,122,cy+2);
+    x.textAlign='right';x.font=winA?`40px ${J}`:`48px ${J}`;x.fillStyle=winA?'#b3a5ba':kd;x.fillText(`${a.bn} ${a.b}`,W-122,cy+2);
+    x.fillStyle=mixc(k,.86);rr(tx0,cy-15,tw,30,15);x.fill();
+    const mid=tx0+tw/2,fw=(tw/2-4)*(a.n===3?1:.55);x.fillStyle=k;rr(winA?mid-fw:mid,cy-11,fw,22,11);x.fill();x.fillStyle='#fff';x.fillRect(mid-2,cy-15,4,30);
+    if(i<3){x.fillStyle='#f1e7ec';x.fillRect(122,cy+46,W-244,2)}
+  });
+  x.textBaseline='alphabetic';x.textAlign='center';
+  // 취향 나이대
+  const ay=py+ph+92,pre='취향 나이대 ',ag=`${r.age.best}대`;x.font=`64px ${J}`;
+  const w1=x.measureText(pre).width,w2=x.measureText(ag).width,ax0=W/2-(w1+w2)/2;
+  x.textAlign='left';x.fillStyle=ink;x.fillText(pre,ax0,ay);x.fillStyle=kd;x.fillText(ag,ax0+w1,ay);x.textAlign='center';
+  x.font=`600 38px ${S}`;x.fillStyle=mute;x.fillText(AGE_TXT[r.age.best],W/2,ay+58);
+  // 너는? + 주소
+  x.font=`104px ${J}`;x.fillStyle=kd;x.fillText('너는?',W/2,1740);
+  x.font=`800 44px ${S}`;const url='picks.baryon.ai',uw=x.measureText(url).width+96;
+  x.fillStyle=kd;rr(W/2-uw/2,1772,uw,88,44);x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.fillText(url,W/2,1817);
+  x.textBaseline='alphabetic';
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('toBlob')),'image/png'));
 }
 function keepHash(){const {r,age,g}=rState;const def=age===r.age.best&&g===(r.gender.g||'F');try{history.replaceState(null,'','#r='+ans+(def?'':`&a=${age}&g=${g}`))}catch(e){}}
 function typeAns(code){return MB.questions.map(q=>code[q.axis]===MB.axes[q.axis].a?'a':'b').join('')}
