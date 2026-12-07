@@ -1,0 +1,22 @@
+# Workers 정적 자산 캐시 규칙.
+# 상품 사진은 파일명이 상품 ID(내용이 안 바뀜) → 1년 immutable. 인코딩 설정을 바꾸면 pimg/w1 → w2 로 폴더를 올린다.
+# JS·JSON 은 index.html 이 ?v=<내용 해시> 로 부른다(tools/build_assets.py) → 1년 immutable.
+# index.html·공유용 파일은 매번 재검증.
+/pimg/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.json
+  Cache-Control: public, max-age=31536000, immutable
+/bg/*
+  Cache-Control: public, max-age=2592000
+/favicon*
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+/og.png
+  Cache-Control: public, max-age=86400
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
