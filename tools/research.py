@@ -52,7 +52,7 @@ while k<len(want):
   b=want[k:k+B]
   js=JS%{'sp':SP,'qs':json.dumps([[q,M['tier'].get(q,'V')] for q in b],ensure_ascii=False)}
   fn=os.path.join(os.environ.get('TMPDIR','/tmp'),'mbtiq.js');open(fn,'w').write(js)
-  o=subprocess.run(['node',W,'run',fn,'--node',N,'--timeout','200'],capture_output=True,text=True).stdout
+  o=subprocess.run(['node',W,'run',fn,'--node',N,'--timeout','320'],capture_output=True,text=True);o=o.stdout or ('STDERR '+o.stderr[:300])
   close()
   try: d=json.loads(o,strict=False)['result']
   except Exception: print('RUN ERR',o[:300],flush=True); errs+=1; d={}

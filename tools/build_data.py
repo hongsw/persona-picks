@@ -46,7 +46,22 @@ for q,need in M['need'].items():
   f=img(r)
   if not f: miss.append(q+' (img)');continue
   items[q]={'q':q,'need':need,'src':'쿠팡','title':r['title'],'price':r['price'],'rating':r.get('rating'),'rev':r.get('rev'),'img':f,'go':r['go'],'tags':sorted(tags.get(q,[]))}
+ST=os.path.join(ROOT,'tools','st11.json')
+if os.path.exists(ST):
+  for q,v in json.load(open(ST)).items():
+    if q in items and 'url' in v: items[q]['links']={'11번가':v['url']}
 out={k:M[k] for k in ('axes','types','questions','ages')}
+# 검수에서 뺀 것: 엉뚱한 상품이 잡힌 검색어, 의료기기·건강 측정기, 아동용
+BAD={'LED 스탠드 확대경','4K 모니터 32인치','차량용 블루투스 핸즈프리','가죽 텀블러 백','혈당 측정기','손가락 산소포화도 측정기',
+ '음성 체중계','효도 여행 캐리어','얼음낚시 텐트','소나무 분재','남성 방한 덧신','미니 트램펄린 가정용','발가락 교정기','경추 견인기',
+ '기모 등산 레깅스','테니스화 남성'}
+for q in BAD: items.pop(q,None)
+# 같은 상품(같은 사진=같은 itemId)이 여러 검색어에 잡히면 처음 것만 남긴다
+seen={}
+for q in list(items):
+  k=items[q]['img']
+  if k in seen and q not in {x[s] ['q'] for x in M['questions'] for s in 'ab'}: items.pop(q)
+  else: seen.setdefault(k,q)
 # 칸 배정: 칸(유형-그룹)마다 같은 유형·같은 그룹 후보 중 지금까지 덜 쓰인 것 3개(칸 안 중복 없음).
 # 후보가 모자라면 같은 그룹의 3축 일치 유형 → 이웃 나이대 같은 유형 순으로 빌린다.
 cand={}
@@ -54,6 +69,9 @@ for g,its in M['groups'].items():
   for it in its: cand.setdefault((g,it['code']),[]).append(it['q'])
 for g,c,q in EXP: cand.setdefault((g,c),[]).append(q)
 use={}
+ncand={}
+for (g,c),qs in cand.items():
+  for q in set(qs): ncand[q]=ncand.get(q,0)+1
 def near(code,g):
   a,s=int(g[:2]),g[2]
   yield from (cand.get((g,c2),[]) for c2 in M['types'] if sum(x==y for x,y in zip(code,c2))==3)
@@ -66,7 +84,7 @@ for key in order:
   pools=[cand.get((g,code),[])]+list(near(code,g))
   for pool in pools:
     ok=[q for q in dict.fromkeys(pool) if q in items and q not in pick]
-    ok.sort(key=lambda q:use.get(q,0))
+    ok.sort(key=lambda q:(use.get(q,0),ncand.get(q,0)))
     for q in ok:
       if len(pick)==3: break
       pick.append(q)
@@ -74,7 +92,7 @@ for key in order:
   for q in pick: use[q]=use.get(q,0)+1
   cells[key]=pick
 out['cells']={k:cells[k] for k in M['cells']}
-used=set(use);items={q:v for q,v in items.items() if q in used or any(q in (x['a']['q'],x['b']['q']) for x in M['questions'])}
+# 칸에 안 쓰인 수집 상품도 남겨 미니게임·무한 스크롤 풀로 쓴다
 out['items']=items
 json.dump(out,open(os.path.join(ROOT,'mbti-data.json'),'w'),ensure_ascii=False,separators=(',',':'))
 short=[k for k,v in out['cells'].items() if len(v)<3]

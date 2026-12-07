@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="mbti-data.json?v=f279145a45" as="fetch" crossorigin>
+<link rel="preload" href="mbti-data.json?v=a76dd3c846" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Jua&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
@@ -584,7 +584,7 @@ let gLoading=null;
 function needGames(){return gLoading=gLoading||new Promise((ok,no)=>{const s=document.createElement('script');s.src='games.js?v=be16ea274d';s.onload=()=>window.PPGames?ok(window.PPGames):no();s.onerror=e=>{gLoading=null;no(e)};document.head.appendChild(s)})}
 function toGame(){try{history.pushState(null,'',location.pathname)}catch(e){location.hash=''}ans='';route()}
 addEventListener('hashchange',route);
-const mbP=fetch('mbti-data.json?v=f279145a45').then(r=>r.json());
+const mbP=fetch('mbti-data.json?v=a76dd3c846').then(r=>r.json());
 window.PP={esc,won,art,TC,needD,pic,warm,SZ,buyA,relOf,badge,shopName,needMB:()=>mbP,toGame:()=>{toGame();window.scrollTo({top:0})}};
 route();
 mbP.then(d=>{MB=d;typeGrid();warmQ(0);$('start').disabled=false;$('start').textContent='테스트 시작하기';if(view==='game')route()}).catch(()=>{$('start').textContent='불러오지 못했어요. 새로고침해 주세요.'});
